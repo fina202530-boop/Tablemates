@@ -420,7 +420,7 @@ const translationRows = [
       ,["Every gathering is a chance to share a tradition, try something new, and meet someone you might never have met otherwise.", "集まりのたびに、文化を分かち合い、新しいことに挑戦し、普段なら出会わない人と知り合う機会が生まれます。"]
       ,["Find your first table", "初めての集まりを探す"]
       ,["Event details →", "イベント詳細 →"]
-      ,["Celebrate New Year's Day in Niigata with food stalls featuring flavors from around the world. Reserve your place with a ticket; food and drinks are purchased separately from each stall.", "新潟で世界各地の味を楽しむ屋台とともに新年を祝いましょう。チケットで席を予約し、食べ物や飲み物は各屋台で別途ご購入ください。"]
+      ,["Celebrate New Year's Day in Niigata with international food stalls and live music. Reserve your place with a ¥3,000 entry ticket; food and drinks are purchased separately at each stall.", "新潟で世界各地の屋台とライブ音楽とともに新年を祝いましょう。3,000円の入場チケットで席を予約し、食べ物や飲み物は各屋台で別途お支払いください。"]
       ,["International New Year food gathering", "世界の料理で祝う新年の集い"]
       ,["Japan is the meeting place; the flavors come from everywhere. Join a local host, share the stories behind each dish, and book your seat before you travel.", "日本を舞台に、世界各地の味を楽しみましょう。地元のホストと料理にまつわる物語を分かち合い、旅の前に席を予約してください。"]
       ,["Fragrant mountain-grown oolong with a smooth, floral cup.", "山で育った香り高い烏龍茶。なめらかで花のような風味が広がります。"]
@@ -469,7 +469,9 @@ const translationRows = [
       ,["Your payment is still being confirmed. Check your Stripe receipt before trying again.", "お支払いの確認中です。再度お試しになる前にStripeの領収書をご確認ください。"]
       ,["Your post is now public. Thanks for sharing!", "投稿が公開されました。共有ありがとうございます！"]
       ,["You’re signed in as {name}. Your photo or video will be public immediately.", "{name}としてログイン中です。写真や動画はすぐに公開されます。"]
-      ,["out of 5 stars", "5つ星中"]
+      ,      ["wallStories", "ストーリーとコメント", "গল্প ও মন্তব্য", "कथा र टिप्पणी", "කතා සහ අදහස්", "Histoires et commentaires"],
+      ["wallPhotos", "写真と動画", "ছবি ও ভিডিও", "फोटो र भिडियो", "ඡායාරූප සහ වීඩියෝ", "Photos et vidéos"],
+      ["out of 5 stars", "5つ星中"]
     ];
     const additionalTranslationRows = [
       ["One table, many homes.", "এক টেবিলে অনেকের ঘর।", "एउटै टेबल, धेरै घरका स्वाद।", "එක මේසයක, බොහෝ නිවෙස්වල රස.", "Une table, mille foyers."],
@@ -582,7 +584,7 @@ const translationRows = [
       ["Every gathering is a chance to share a tradition, try something new, and meet someone you might never have met otherwise.", "প্রতিটি আয়োজনেই ঐতিহ্য ভাগ করা, নতুন কিছু চেখে দেখা এবং অন্যভাবে হয়তো কখনো দেখা হতো না এমন কারও সঙ্গে পরিচিত হওয়ার সুযোগ আছে।", "हरेक जमघटमा परम्परा बाँड्ने, नयाँ कुरा चाख्ने र नत्र कहिल्यै नभेटिने मानिससँग चिनजान गर्ने मौका हुन्छ।", "සෑම හමුවීමක්ම සම්ප්‍රදායක් බෙදාගැනීමට, අලුත් දෙයක් අත්හදා බැලීමට සහ වෙනත් විට හමු නොවන කෙනෙකු හමුවීමට අවස්ථාවකි.", "Chaque rencontre permet de partager une tradition, de découvrir quelque chose et de faire une rencontre inattendue."],
       ["Find your first table", "আপনার প্রথম আয়োজনটি খুঁজুন", "आफ्नो पहिलो जमघट खोज्नुहोस्", "ඔබේ පළමු හමුවීම සොයාගන්න", "Trouvez votre première table"],
       ["Event details →", "ইভেন্টের বিবরণ →", "कार्यक्रम विवरण →", "උත්සව විස්තර →", "Détails de l’événement →"],
-      ["Celebrate New Year's Day in Niigata with food stalls featuring flavors from around the world. Reserve your place with a ticket; food and drinks are purchased separately from each stall.", "নিগাতায় সারা বিশ্বের স্বাদের খাবারের স্টল নিয়ে নববর্ষ উদ্‌যাপন করুন। টিকিটে আসন সংরক্ষণ করুন; খাবার ও পানীয় প্রতিটি স্টল থেকে আলাদাভাবে কিনতে হবে।", "निगातामा संसारभरका स्वाद भएका खाना स्टलसँग नयाँ वर्ष मनाउनुहोस्। टिकट लिएर आफ्नो ठाउँ सुरक्षित गर्नुहोस्; खाना र पेय प्रत्येक स्टलबाट छुट्टै किन्नुपर्छ।", "ලොව පුරා රසැති ආහාර කුටි සමඟ නිගාටාහි අලුත් අවුරුද්ද සමරන්න. ටිකට්පතකින් ඔබේ ස්ථානය වෙන්කරවා ගන්න; ආහාර සහ බීම එක් එක් කුටියෙන් වෙනම මිලදී ගත යුතුය.", "Fêtez le Nouvel An à Niigata avec des stands aux saveurs du monde. Réservez votre place avec un billet ; plats et boissons s’achètent séparément à chaque stand."],
+      ["Celebrate New Year's Day in Niigata with international food stalls and live music. Reserve your place with a ¥3,000 entry ticket; food and drinks are purchased separately at each stall.", "নিগাতায় আন্তর্জাতিক খাবারের স্টল ও লাইভ মিউজিক নিয়ে নববর্ষ উদ্‌যাপন করুন। ৩,০০০ ইয়েন প্রবেশ টিকিটে আসন সংরক্ষণ করুন; খাবার ও পানীয় প্রতিটি স্টল থেকে আলাদাভাবে কিনতে হবে।", "निगातामा अन्तर्राष्ट्रिय खाना स्टल र लाइभ संगीतसँग नयाँ वर्ष मनाउनुहोस्। ३,००० येन प्रवेश टिकट लिएर ठाउँ सुरक्षित गर्नुहोस्; खाना र पेय प्रत्येक स्टलबाट छुट्टै किन्नुपर्छ।", "නිගාටාහි ජාත්‍යන්තර ආහාර කුටි සහ සජීවී සංගීතය සමඟ අලුත් අවුරුද්ද සමරන්න. යෙන් 3,000 ප්‍රවේශ ටිකට්පතකින් ස්ථානය වෙන්කරවා ගන්න; ආහාර සහ බීම එක් එක් කුටියෙන් වෙනම මිලදී ගත යුතුය.", "Fêtez le Nouvel An à Niigata avec des stands internationaux et une musique live. Réservez avec un billet d’entrée à 3 000 yens ; plats et boissons s’achètent séparément à chaque stand."],
       ["International New Year food gathering", "আন্তর্জাতিক নববর্ষের খাবারের আয়োজন", "अन्तर्राष्ट्रिय नयाँ वर्षको भोजन जमघट", "ජාත්‍යන්තර අලුත් අවුරුදු ආහාර හමුව", "Rencontre culinaire internationale du Nouvel An"],
       ["Japan is the meeting place; the flavors come from everywhere. Join a local host, share the stories behind each dish, and book your seat before you travel.", "জাপান হলো মিলনস্থল, আর স্বাদ আসে সারা বিশ্ব থেকে। স্থানীয় আয়োজকের সঙ্গে যোগ দিন, প্রতিটি পদের গল্প ভাগ করুন এবং ভ্রমণের আগেই আসন বুক করুন।", "जापान भेट्ने ठाउँ हो; स्वाद संसारभरबाट आउँछन्। स्थानीय आयोजकसँग सहभागी हुनुहोस्, हरेक परिकारको कथा बाँड्नुहोस् र यात्रा गर्नुअघि ठाउँ बुक गर्नुहोस्।", "ජපානය හමුවන ස්ථානයයි; රස ලොව පුරා සිට පැමිණේ. දේශීය සත්කාරකයෙකු සමඟ එක්වී, එක් එක් කෑමේ කතා බෙදාගෙන, ගමනට පෙර ආසනය වෙන්කරවා ගන්න.", "Le Japon est le lieu de rencontre, les saveurs viennent du monde entier. Rejoignez un hôte local, échangez autour des plats et réservez avant de partir."],
       ["Fragrant mountain-grown oolong with a smooth, floral cup.", "পাহাড়ে উৎপন্ন সুগন্ধি উলং চা, মসৃণ ও ফুলেল স্বাদের।", "पहाडमा उब्जिएको सुगन्धित उलङ चिया, नरम र फूलको स्वाद भएको।", "සුවඳැති කඳුකර ඌලොං තේ. මෘදු, මල් රසැති කෝප්පයක්.", "Un oolong parfumé de montagne, doux et floral."],
@@ -652,7 +654,29 @@ const translationRows = [
       ["A sample family-style dinner inspired by home cooking from Bangladesh, Nepal, and Sri Lanka.", "バングラデシュ、ネパール、スリランカの家庭料理に着想を得た、取り分け式の夕食です。", "বাংলাদেশ, নেপাল ও শ্রীলঙ্কার ঘরোয়া রান্নায় অনুপ্রাণিত পারিবারিক নৈশভোজের নমুনা।", "बङ्गलादेश, नेपाल र श्रीलङ्काको घरायसी खानाबाट प्रेरित परिवार शैलीको रात्रिभोज।", "බංග්ලාදේශ, නේපාල සහ ශ්‍රී ලංකා ගෙදර කෑමෙන් ආභාසය ලැබූ, බෙදාගෙන කන රාත්‍රී ආහාරයකි.", "Un dîner à partager inspiré des cuisines familiales du Bangladesh, du Népal et du Sri Lanka."],
       ["A relaxed brunch spread with familiar favorites and a few Japanese touches.", "親しみやすい定番料理に日本らしさを少し加えた、気軽なブランチです。", "পরিচিত পছন্দের খাবারের সঙ্গে জাপানি ছোঁয়া মেশানো আরামদায়ক ব্রাঞ্চ।", "परिचित मनपर्ने परिकारमा जापानी स्वाद मिसिएको आरामदायी ब्रन्च।", "හුරුපුරුදු ප්‍රියතම කෑමට ජපන් රසයක් එක් කළ සැහැල්ලු බ්‍රන්ච් එකකි.", "Un brunch décontracté mêlant classiques appréciés et petites touches japonaises."],
       ["A guided Kyoto tea ceremony and seasonal sweets introduce Japanese hospitality and the care behind preparing tea.", "京都の茶会と季節のお菓子を通して、おもてなしの心と茶を点てる所作を学びます。", "কিয়োটোর চা-অনুষ্ঠান ও মৌসুমি মিষ্টির মাধ্যমে জাপানি আতিথেয়তা ও চা তৈরির যত্ন জানুন।", "क्योटोको चिया समारोह र मौसमी मिठाईमार्फत जापानी आतिथ्य र चिया बनाउने सावधानी बुझ्नुहोस्।", "කියෝතෝ තේ උත්සවය සහ සෘතුමය රසකැවිලි හරහා ජපන් ආගන්තුක සත්කාරය සහ තේ සකස් කිරීමේ සැලකිල්ල හඳුනාගන්න.", "Une cérémonie du thé à Kyoto et des douceurs de saison pour découvrir l’hospitalité japonaise et les gestes de préparation du thé."],
-      ["Reserve your place with a ticket for this New Year's food gathering in Niigata. Browse illustrative food-stall photos from Japan, Nepal, Sri Lanka, Bangladesh, and India. Food and drinks are purchased from each vendor directly by cash, card, or PayPay; accepted methods may vary by stall. Exact vendors and dishes will depend on the stalls attending.", "チケットで新潟の新年イベントの席を予約できます。写真は日本、ネパール、スリランカ、バングラデシュ、インドの屋台のイメージです。飲食代は各屋台で現金、カード、PayPayなどで直接お支払いください。利用できる方法は店舗により異なります。出店者や料理は当日の参加店舗によって決まります。", "নিগাতার নববর্ষের খাবার আয়োজনে টিকিট নিয়ে আসন সংরক্ষণ করুন। জাপান, নেপাল, শ্রীলঙ্কা, বাংলাদেশ ও ভারতের স্টলের ছবিগুলো কেবল উদাহরণ। খাবার ও পানীয় প্রতিটি বিক্রেতার কাছে সরাসরি নগদ, কার্ড বা PayPay-তে কিনুন; পদ্ধতি স্টলভেদে আলাদা হতে পারে। চূড়ান্ত বিক্রেতা ও পদ অংশগ্রহণকারী স্টলের ওপর নির্ভর করবে।", "निगाताको नयाँ वर्षको भोजन कार्यक्रममा टिकट लिएर आफ्नो ठाउँ सुरक्षित गर्नुहोस्। जापान, नेपाल, श्रीलङ्का, बङ्गलादेश र भारतका स्टलका फोटोहरू उदाहरण मात्र हुन्। खाना र पेय प्रत्येक विक्रेताबाट नगद, कार्ड वा PayPay मार्फत सिधै किन्नुहोस्; भुक्तानी विधि स्टलअनुसार फरक हुन सक्छ। वास्तविक विक्रेता र परिकार सहभागी स्टलमा निर्भर हुनेछन्।", "නිගාටා අලුත් අවුරුදු ආහාර හමුවට ටිකට්පතකින් ඔබේ ස්ථානය වෙන්කරගන්න. ජපානය, නේපාලය, ශ්‍රී ලංකාව, බංග්ලාදේශය සහ ඉන්දියාවේ කුටිවල ඡායාරූප නිදර්ශන පමණි. ආහාර සහ බීම එක් එක් වෙළෙන්දාගෙන් මුදල්, කාඩ්පත් හෝ PayPay මඟින් සෘජුව මිලදී ගන්න; ගෙවීම් ක්‍රම කුටිය අනුව වෙනස් විය හැක. සැබෑ වෙළෙන්දන් සහ කෑම සහභාගී වන කුටි මත රඳා පවතී.", "Réservez votre place avec un billet pour cette rencontre du Nouvel An à Niigata. Les photos des stands du Japon, du Népal, du Sri Lanka, du Bangladesh et de l’Inde sont illustratives. Achetez plats et boissons directement auprès des vendeurs, en espèces, carte ou PayPay selon le stand. Les exposants et plats définitifs dépendront des stands présents."],
+      ["Reserve your place with a ¥3,000 entry ticket for this New Year's food gathering in Niigata. Live music is included. Browse illustrative food-stall photos from Japan, Nepal, Sri Lanka, Bangladesh, and India. Food and drinks are purchased separately from each vendor.", "チケットで新潟の新年イベントの席を予約できます。入場チケットは3,000円で、ライブ音楽が含まれます。写真は日本、ネパール、スリランカ、バングラデシュ、インドの屋台のイメージです。飲食代は各屋台で別途お支払いください。", "নিগাতার নববর্ষের খাবার আয়োজনে ৩,০০০ ইয়েন প্রবেশ টিকিট নিয়ে আসন সংরক্ষণ করুন। লাইভ মিউজিক অন্তর্ভুক্ত। জাপান, নেপাল, শ্রীলঙ্কা, বাংলাদেশ ও ভারতের স্টলের ছবিগুলো কেবল উদাহরণ। খাবার ও পানীয় প্রতিটি বিক্রেতার কাছে আলাদাভাবে কিনতে হবে।", "निगाताको नयाँ वर्षको भोजन कार्यक्रममा ३,००० येन प्रवेश टिकट लिएर ठाउँ सुरक्षित गर्नुहोस्। लाइभ संगीत समावेश छ। जापान, नेपाल, श्रीलङ्का, बङ्गलादेश र भारतका स्टलका फोटोहरू उदाहरण हुन्। खाना र पेय प्रत्येक विक्रेताबाट छुट्टै किन्नुपर्छ।", "නිගාටා අලුත් අවුරුදු ආහාර හමුවට යෙන් 3,000 ප්‍රවේශ ටිකට්පතකින් ස්ථානය වෙන්කරගන්න. සජීවී සංගීතය ඇතුළත් වේ. ජපානය, නේපාලය, ශ්‍රී ලංකාව, බංග්ලාදේශය සහ ඉන්දියාවේ කුටිවල ඡායාරූප නිදර්ශන පමණි. ආහාර සහ බීම එක් එක් වෙළෙන්දාගෙන් වෙනම මිලදී ගත යුතුය.", "Réservez votre place pour cette rencontre du Nouvel An à Niigata avec un billet d’entrée à 3 000 yens. La musique live est incluse. Les photos des stands du Japon, du Népal, du Sri Lanka, du Bangladesh et de l’Inde sont illustratives. Achetez les plats et boissons séparément auprès des vendeurs."],
+      ["Welcome the New Year with international food, live music, and people from several communities. Browse the stalls at your own pace and buy food directly from vendors; the ticket reserves entry and music, not meals.", "複数のコミュニティの食文化、ライブ音楽、人々とともに新年を祝います。屋台を自由に巡り、料理は各店舗で直接購入します。チケットには入場と音楽が含まれ、食事代は含まれません。", "আন্তর্জাতিক খাবার, লাইভ মিউজিক ও বিভিন্ন সম্প্রদায়ের মানুষের সঙ্গে নববর্ষ উদ্‌যাপন করুন। নিজের গতিতে স্টল ঘুরে বিক্রেতার কাছ থেকে সরাসরি খাবার কিনুন। টিকিটে প্রবেশ ও মিউজিক অন্তর্ভুক্ত; খাবার আলাদা।", "अन्तर्राष्ट्रिय खाना, लाइभ संगीत र विभिन्न समुदायका मानिसहरूसँग नयाँ वर्ष मनाउनुहोस्। आफ्नै गतिमा स्टल घुम्नुहोस् र विक्रेताबाट सिधै खाना किन्नुहोस्। टिकटमा प्रवेश र संगीत समावेश छ; खाना समावेश छैन।", "ජාත්‍යන්තර ආහාර, සජීවී සංගීතය සහ විවිධ ප්‍රජාවන් සමඟ අලුත් අවුරුද්ද සමරන්න. ඔබේ වේගයෙන් කුටි නරඹා වෙළෙන්දන්ගෙන් සෘජුව ආහාර මිලදී ගන්න; ටිකට්පතට ප්‍රවේශය සහ සංගීතය ඇතුළත්, ආහාර නොවේ.", "Célébrez le Nouvel An avec des cuisines internationales, une musique live et plusieurs communautés. Parcourez les stands à votre rythme et achetez directement aux vendeurs ; le billet comprend l’entrée et la musique, pas les repas."],
+      ["Browse the participating food stalls, meet vendors, enjoy live music, and choose what to buy directly from them. The ticket covers entry and music only; stall menus and payment options vary.", "参加屋台を巡って店主と出会い、ライブ音楽を楽しんで、食べたいものを各店で直接購入します。チケットは入場とライブ音楽のみで、メニューや決済方法は店舗ごとに異なります。", "অংশগ্রহণকারী স্টল ঘুরে বিক্রেতাদের সঙ্গে পরিচিত হোন, লাইভ মিউজিক উপভোগ করুন এবং সরাসরি খাবার কিনুন। টিকিট শুধু প্রবেশ ও মিউজিকের জন্য; মেনু ও পেমেন্ট পদ্ধতি স্টলভেদে আলাদা।", "सहभागी स्टल घुम्नुहोस्, विक्रेतालाई भेट्नुहोस्, लाइभ संगीत मनाउनुहोस् र सिधै किन्नुहोस्। टिकट प्रवेश र संगीतका लागि मात्र हो; मेनु र भुक्तानी विधि स्टलअनुसार फरक हुन्छ।", "සහභාගී කුටි නරඹා වෙළෙන්දන් හමුවී සජීවී සංගීතය රසවිඳින්න සහ සෘජුව මිලදී ගන්න. ටිකට්පත ප්‍රවේශය සහ සංගීතය සඳහා පමණි; මෙනු සහ ගෙවීම් ක්‍රම කුටි අනුව වෙනස් වේ.", "Parcourez les stands participants, rencontrez les vendeurs, profitez de la musique live et achetez directement. Le billet couvre l’entrée et la musique seulement ; menus et paiements varient."],
+      ["Meet international food vendors and performers outside Niigata Station. Entry includes the festival program and live music; food and drinks are purchased separately from each stall.", "新潟駅前で各国の屋台とパフォーマーと出会えます。入場チケットにはフェスティバルプログラムとライブ音楽が含まれ、食べ物と飲み物は各屋台で別途購入します。", "নিগাতা স্টেশনের বাইরে আন্তর্জাতিক খাবারের বিক্রেতা ও পরিবেশকদের সঙ্গে পরিচিত হোন। প্রবেশ টিকিটে উৎসবের কর্মসূচি ও লাইভ মিউজিক অন্তর্ভুক্ত; খাবার ও পানীয় প্রতিটি স্টল থেকে আলাদাভাবে কিনতে হবে।", "निगाता स्टेशन बाहिर अन्तर्राष्ट्रिय खाना विक्रेता र कलाकारलाई भेट्नुहोस्। प्रवेशमा उत्सव कार्यक्रम र लाइभ संगीत समावेश छ; खाना र पेय प्रत्येक स्टलबाट छुट्टै किन्नुपर्छ।", "නියගාටා දුම්රිය ස්ථානයේ ඉදිරිපිට ජාත්‍යන්තර ආහාර වෙළෙන්දන් සහ කලාකරුවන් හමුවන්න. ප්‍රවේශයට උත්සව වැඩසටහන සහ සජීවී සංගීතය ඇතුළත්; ආහාර සහ බීම එක් එක් කුටියෙන් වෙනම මිලදී ගත යුතුය.", "Rencontrez les vendeurs internationaux et artistes devant la gare de Niigata. Le billet comprend le programme du festival et la musique live ; plats et boissons s’achètent séparément à chaque stand."],
+      ["International street-food stalls and seasonal specialties", "各国の屋台料理と季節の特産品", "আন্তর্জাতিক স্ট্রিট ফুড ও মৌসুমি বিশেষ পদ", "अन्तर्राष्ट्रिय सडक खाना र मौसमी विशेषता", "ජාත්‍යන්තර වීදි ආහාර සහ සෘතුමය විශේෂතා", "Stands internationaux de rue et spécialités de saison"],
+      ["Japanese regional dishes and local Niigata flavors", "日本各地の郷土料理と新潟の味", "জাপানের আঞ্চলিক পদ ও স্থানীয় নিগাতার স্বাদ", "जापानी क्षेत्रीय परिकार र स्थानीय निगाता स्वाद", "ජපන් ප්රාදේශීය කෑම සහ දේශීය නිගාටා රස", "Spécialités régionales japonaises et saveurs locales de Niigata"],
+      ["Live music and community stage performances", "ライブ音楽と地域ステージ公演", "লাইভ মিউজিক ও কমিউনিটি মঞ্চ পরিবেশনা", "लाइভ संगीत र सामुदायिक मञ्च प्रस्तुति", "සජීවී සංගීතය සහ ප්‍රජා වේදිකා රංග", "Musique live et spectacles communautaires"],
+      ["Family-friendly seating and meeting areas", "家族向けの座席と交流スペース", "পরিবার-বান্ধব বসার ও মিলনস্থান", "पारिवारिक सेटिङ र भेटघाट क्षेत्र", "පවුල් හිතකාමී ආසන සහ හමුවීම් ප්‍රදේශ", "Zones de repos et de rencontre adaptées aux familles"],
+      ["Suggested walking route around the station plaza", "駅前広場周辺のおすすめ散策ルート", "স্টেশন চত্বরের চারপাশের সাজেস্টেড হাঁটার পথ", "स्टेशन प्लाजास वरपरको सुझाइएको हिँड्ने मार्ग", "දුම්රිය ස්ථාන චතුරශ්‍රය වටා යෝජිත ඇවිදිම් මාර්ගය", "Itinéraire conseillé autour de la place de la gare"],
+      ["Discover international food traditions in the heart of Niigata, meet participating vendors, enjoy live music, and connect with visitors from around the world.", "新潟の中心で各国の食文化を発見し、参加する店主や世界各地からの来場者と交流しながらライブ音楽を楽しめます。", "নিগাতার প্রাণকেন্দ্রে আন্তর্জাতিক খাবারের ঐতিহ্য আবিষ্কার করুন, অংশগ্রহণকারী বিক্রেতাদের সঙ্গে পরিচিত হন, লাইভ মিউজিক উপভোগ করুন এবং সারা বিশ্বের দর্শকদের সঙ্গে সংযুক্ত হন।", "निगाताको मध्यमा अन्तर्राष्ट्रिय खानाका परम्परा पत्ता लगाउनुहोस्, सहभागी विक्रेतालाई भेट्नुहोस्, लाइभ संगीत मनाउनुहोस् र संसारभरका आगन्तुकहरूसँग जोडिनुहोस्।", "නිගාටා හදවතේ ජාත්‍යන්තර ආහාර සම්ප්‍රදායන් සොයාගන්න, සහභාගී වෙළෙන්දන් හමුවන්න, සජීවී සංගීතය රසවිඳින්න සහ ලොව පුරා සිටින අමුත්තන් සමඟ සම්බන්ධ වන්න.", "Découvrez les traditions culinaires internationales au cœur de Niigata, rencontrez les vendeurs, profitez de la musique live et échangez avec des visiteurs du monde entier."],
+      ["Enter through Niigata Station, browse the outdoor food stalls, enjoy scheduled performances, and purchase food and drinks directly from each vendor. The event runs from 11:00 AM to 7:00 PM.", "新潟駅から入場し屋外の屋台を巡り、予定されたステージ公演を楽しんで、各店から直接飲食を購入できます。開催時間は午前11時から午後7時です。", "নিগাতা স্টেশনের মাধ্যমে প্রবেশ করুন, বাইরের স্টল ঘুরুন, নির্ধারিত পরিবেশনা উপভোগ করুন এবং প্রতিটি বিক্রেতার কাছ থেকে সরাসরি খাবার ও পানীয় কিনুন। অনুষ্ঠান সকাল ১১টা থেকে সন্ধ্যা ৭টা পর্যন্ত।", "निगाता स्टेशनबाट प्रवेश गर्नुहोस्, बाहिरी स्टल घुम्नुहोस्, निर्धारित प्रस्तुति मनाउनुहोस् र प्रत्येक विक्रेताबाट सिधै खाना र पेय किन्नुहोस्। कार्यक्रम बिहान ११ बजेदेखि साँझ ७ बजेसम्म हुन्छ।", "නියගාටා දුම්රිය ස්ථානයෙන් ඇතුළු වී බාහිර කුටි නරඹන්න, නියමිත රංග එළිදරව් රසවිඳින්න සහ එක් එක් වෙළෙන්දාගෙන් සෘජුව ආහාර සහ බීම මිලදී ගන්න. උත්සවය උදේ 11:00 සිට රෑ 7:00 දක්වා පවතී.", "Entrez par la gare de Niigata, parcourez les stands, profitez des spectacles programmés et achetez directement auprès des vendeurs. L’événement se tient de 11 h à 19 h."],
+      ["Pakistan · Biryani, seekh kebab and samosa", "パキスタン · ビリヤニ、シークケバブ、サモサ", "পাকিস্তান · বিরিয়ানি, সিক কাবাব ও সমুচা", "पाकिस्तान · बिरयानी, सीख कबाब र समोसा", "පකිස්තානය · බිරියානි, සීක් කබාබ් සහ සමෝසා", "Pakistan · Biryani, brochettes seekh et samosas"],
+      ["Pakistan street-food stall serving biryani and grilled kebab", "ビリヤニと炭火焼きケバブを提供するパキスタンの屋台", "বিরিয়ানি ও গ্রিল করা কাবাব পরিবেশনকারী পাকিস্তানি স্ট্রিট-ফুড স্টল", "बिरयानी र ग्रिल कबाब परोस्ने पाकिस्तान स्ट्रीट-फूड स्टल", "බිරියානි සහ ග්‍රිල් කළ කබාබ් පිළිගන්වන පාකිස්තාන වීදි ආහාර කුටිය", "Stand pakistanais de biryani et kebabs grillés"],
+      ["Bangladesh · Khichuri, bhuna and fuchka", "バングラデシュ · キチュリ、ブナ、フチカ", "বাংলাদেশ · খিচুড়ি, ভুনা ও ফুচকা", "बङ्गलादेश · खिचडी, भुना र फुचका", "බංග්ලාදේශය · කිචුරි, භුනා සහ ෆුචකා", "Bangladesh · Khichuri, bhuna et fuchka"],
+      ["Bangladesh food stall serving rice and savory street food", "ライスと塩味のストリートフードを提供するバングラデシュの屋台", "ভাত ও ঝাল স্ট্রিট ফুড পরিবেশনকারী বাংলাদেশের স্টল", "भात र नमकीन सडक खाना परोस्ने बङ्गलादेशी स्टल", "බත් සහ රසවත් වීදි ආහාර පිළිගන්වන බංග්ලාදේශ කුටිය", "Stand bangladais de riz et de collations salées"],
+      ["Nepal · Momo, thukpa and achar", "ネパール · モモ、トゥクパ、アチャール", "নেপাল · মোমো, থুকপা ও আচার", "नेपाल · म मो, थुकपा र अचार", "නේපාලය · මෝමෝ, තුක්පා සහ අචාර්", "Népal · Momo, thukpa et achar"],
+      ["Nepal food stall serving momo dumplings and noodles", "モモとヌードルを提供するネパールの屋台", "মোমো ডাম্পলিং ও নুডলস পরিবেশনকারী নেপালি স্টল", "मोमो र नुडल परोस्ने नेपाली स्टल", "මෝමෝ සහ නූඩ්ල්ස් පිළිගන්වන නේපාල කුටිය", "Stand népalais de momo et nouilles"],
+      ["Italy · Pizza, pasta and cannoli", "イタリア · ピザ、パスタ、カンノーロ", "ইতালি · পিজা, পাস্তা ও কানোলি", "इटाली · पिज्जा, पास्ता र क्यानोलि", "ඉතාලිය · පීසා, පස්ටා සහ කැනෝලි", "Italie · Pizza, pâtes et cannoli"],
+      ["Italian food stall serving pizza and pasta", "ピザとパスタを提供するイタリアの屋台", "পিজা ও পাস্তা পরিবেশনকারী ইতালীয় স্টল", "पिज्जा र पास्ता परोस्ने इटालियन स्टल", "පීසා සහ පස්ටා පිළිගන්වන ඉතාලි කුටිය", "Stand italien de pizza et pâtes"],
+      ["Japan · Niigata rice, seafood and street bites", "日本 · 新潟米、海産物、ストリートスナック", "জাপান · নিগাতার চাল, সামুদ্রিক খাবার ও স্ট্রিট স্ন্যাকস", "जापान · निगाता धान, समुद्री खाना र सडक खाजा", "ජපානය · නිගාටා බත්, මුහුදු ආහාර සහ වීදි කෑම", "Japon · Riz de Niigata, fruits de mer et bouchées"],
+      ["Japanese stall serving Niigata seafood and rice dishes", "新潟の海産物とご飯料理を提供する日本の屋台", "নিগাতার সামুদ্রিক খাবার ও ভাতের পদ পরিবেশনকারী জাপানি স্টল", "निगाता समुद्री खाना र भात परिकार परोस्ने जापानी स्टल", "නිගාටා මුහුදු ආහාර සහ බත් කෑම පිළිගන්වන ජපන් කුටිය", "Stand japonais de fruits de mer et riz de Niigata"],
+      ["Main stage · International singer live set", "メインステージ · 国際的歌手のライブ", "মেইন স্টেজ · আন্তর্জাতিক গায়কের লাইভ সেট", "मुख्य स्टेज · अन्तर्राष्ट्रिय गायिक/गायकको लाइभ प्रस्तुति", "ප්‍රධාන වේදිකාව · ජාත්‍යන්තර ගායක ගීත ප්‍රසංගය", "Scène principale · Concert live d’une chanteuse ou d’un chanteur international"],
+      ["International singer performing live on the festival stage", "フェスティバルステージでライブを披露する国際的歌手", "ফেস্টিভাল মঞ্চে লাইভ পরিবেশনকারী আন্তর্জাতিক গায়ক", "फेस्टिभल स्टेजमा लाइभ प्रस्तुति गर्ने अन्तर्राष्ट्रिय गायनकर्मी", "උත්සව වේදිකාවේ සජීවීව ගායනා කරන ජාත්‍යන්තර ගායකයා", "Chanteur ou chanteuse international(e) sur scène"],
       ["A local host leads a lantern-lit walk through Osaka's lively food lanes. Stop at a few small eateries, sample classic street foods, and hear how these dishes fit into everyday Osaka life. The goal is to enjoy the neighborhood at an unhurried pace and meet people over shared bites.", "地元ホストと提灯の灯る大阪の食の路地を歩きます。小さなお店に立ち寄って定番の屋台料理を味わい、大阪の日常に根付く食文化の話を聞きます。急がず街を楽しみ、食べ物を通じて人とつながるのが目的です。", "স্থানীয় আয়োজকের সঙ্গে বাতি-জ্বলা ওসাকার খাবারের গলি ঘুরে কয়েকটি ছোট দোকানে ক্লাসিক স্ট্রিট ফুড চেখে দেখুন এবং দৈনন্দিন ওসাকার জীবনে এসব খাবারের ভূমিকার গল্প শুনুন। উদ্দেশ্য হলো ধীরে পাড়া উপভোগ করা ও খাবার ভাগ করে মানুষের সঙ্গে পরিচিত হওয়া।", "स्थानीय आयोजकसँग बत्तीले झिलिमिली ओसाकाका खानाका गल्ली घुम्नुहोस्। साना भोजनालयमा रोकिएर प्रसिद्ध सडक खाना चाख्नुहोस् र यी परिकार ओसाकाको दैनिक जीवनसँग कसरी जोडिएका छन् भन्ने सुन्नुहोस्। उद्देश्य हतार नगरी छिमेक अनुभव गर्नु र खाना बाँड्दै मानिससँग चिनजान गर्नु हो।", "දේශීය සත්කාරකයෙකු සමඟ පහන් එළියෙන් දිදුලන ඔසාකා ආහාර වීදිවල ඇවිදින්න. කුඩා ආපනශාලා කිහිපයක නවතා ජනප්‍රිය වීදි ආහාර රසවිඳිමින්, ඒවා ඔසාකා දෛනික ජීවිතයට සම්බන්ධ වන ආකාරය අසන්න. සෙමින් ප්‍රදේශය විඳිමින් කෑම බෙදාගෙන අලුත් අය හඳුනාගැනීම මෙහි අරමුණයි.", "Un hôte local vous guide dans les ruelles gourmandes d’Osaka éclairées de lanternes. Faites halte dans quelques petits restaurants, goûtez des classiques de rue et découvrez leur place dans la vie quotidienne. L’objectif : profiter du quartier sans se presser et créer des liens autour de bouchées partagées."],
       ["Meet neighbors and travelers through a shared meal. Each person can bring a favorite dish or simply join, hear the story behind the food, and exchange traditions in a welcoming, no-pressure setting.", "料理を囲んで地域の人や旅行者と交流します。好きな料理を持ち寄っても、参加するだけでも大丈夫。食にまつわる話を聞き、気軽な雰囲気で文化を交換します。", "একসঙ্গে খাবারের মাধ্যমে প্রতিবেশী ও ভ্রমণকারীদের সঙ্গে পরিচিত হোন। পছন্দের পদ আনতে পারেন বা শুধু যোগ দিতে পারেন; খাবারের গল্প শুনুন ও স্বচ্ছন্দ পরিবেশে ঐতিহ্য বিনিময় করুন।", "साझा भोजनमार्फत छिमेकी र यात्रुलाई भेट्नुहोस्। मनपर्ने परिकार ल्याउन सक्नुहुन्छ वा सहभागी मात्र हुन सक्नुहुन्छ; खानाको कथा सुन्नुहोस् र सहज वातावरणमा परम्परा साट्नुहोस्।", "එකට ආහාර වේලක් බෙදාගෙන අසල්වැසියන් සහ සංචාරකයන් හමුවන්න. කැමති කෑමක් ගෙන එන්න හෝ සරලව එක්වන්න; ආහාරයේ කතාව අසා සැහැල්ලු පරිසරයක සම්ප්‍රදායන් හුවමාරු කරගන්න.", "Rencontrez voisins et voyageurs autour d’un repas. Apportez un plat préféré ou venez simplement, écoutez son histoire et échangez vos traditions dans une ambiance accueillante et sans pression."],
       ["Learn about Japanese craft traditions by making a small keepsake with a local maker. The aim is to try a creative process, ask questions, and take home something made by you.", "地元の作り手と小さな作品を作り、日本の手仕事の伝統に触れます。創作を体験し、質問しながら、自分で作った記念品を持ち帰ることが目的です。", "স্থানীয় কারুশিল্পীর সঙ্গে ছোট স্মারক তৈরি করে জাপানি কারুশিল্পের ঐতিহ্য জানুন। সৃজনশীল কাজ চেষ্টা করুন, প্রশ্ন করুন এবং নিজের তৈরি জিনিস সঙ্গে নিন।", "स्थानीय शिल्पकारसँग सानो सम्झनाको वस्तु बनाएर जापानी हस्तकलाको परम्परा बुझ्नुहोस्। सिर्जनात्मक काम अनुभव गर्नु, प्रश्न सोध्नु र आफ्नै बनाएको वस्तु घर लैजानु यसको उद्देश्य हो।", "දේශීය නිර්මාණකරුවෙකු සමඟ කුඩා සිහිවටනයක් සාදා ජපන් හස්ත කර්මාන්ත සම්ප්‍රදාය ඉගෙනගන්න. නිර්මාණ ක්‍රියාවලිය අත්හදා බලා, ප්‍රශ්න අසා, ඔබම සෑදූ දෙයක් ගෙදර ගෙන යාම මෙහි අරමුණයි.", "Découvrez les traditions artisanales japonaises en créant un petit souvenir avec un artisan local. L’objectif est d’essayer un processus créatif, de poser des questions et de repartir avec votre création."],
@@ -1006,7 +1030,7 @@ const translationRows = [
         items: ["Japanese egg or seasonal vegetable sandwiches", "Fresh fruit and a light salad", "A small pastry or Japanese sweet", "Coffee, tea, and juice"],
       },
       "International New Year food gathering": {
-        intro: "Reserve your place with a ticket for this New Year's food gathering in Niigata. Browse illustrative food-stall photos from Japan, Nepal, Sri Lanka, Bangladesh, and India. Food and drinks are purchased from each vendor directly by cash, card, or PayPay; accepted methods may vary by stall. Exact vendors and dishes will depend on the stalls attending.",
+        intro: "Reserve your place with a ¥3,000 entry ticket for this New Year's food gathering in Niigata. Live music is included. Browse illustrative food-stall photos from Japan, Nepal, Sri Lanka, Bangladesh, and India. Food and drinks are purchased separately from each vendor.",
         items: [
           {
             name: "Nepal · Market snacks and achar",
@@ -1032,6 +1056,42 @@ const translationRows = [
             name: "Japan · Grilled seafood stall",
             photo: "https://plus.unsplash.com/premium_photo-1732753629933-66440d338da4?auto=format&fit=crop&w=360&q=75",
             alt: "Grilled seafood displayed at a Japanese street-food stall",
+          },
+        ],
+      },
+      "International food festival at Niigata Station": {
+        intro: "Meet international food vendors and performers outside Niigata Station. Entry includes the festival program and live music; food and drinks are purchased separately from each stall.",
+        photoSet: menuPhotoIds.food,
+        items: [
+          {
+            name: "Pakistan · Biryani, seekh kebab and samosa",
+            photo: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=360&q=75",
+            alt: "Pakistan street-food stall serving biryani and grilled kebab",
+          },
+          {
+            name: "Bangladesh · Khichuri, bhuna and fuchka",
+            photo: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=360&q=75",
+            alt: "Bangladesh food stall serving rice and savory street food",
+          },
+          {
+            name: "Nepal · Momo, thukpa and achar",
+            photo: "https://images.unsplash.com/photo-1626804475297-41608ea09aeb?auto=format&fit=crop&w=360&q=75",
+            alt: "Nepal food stall serving momo dumplings and noodles",
+          },
+          {
+            name: "Italy · Pizza, pasta and cannoli",
+            photo: "https://images.unsplash.com/photo-1579684948233-44c4b6d80604?auto=format&fit=crop&w=360&q=75",
+            alt: "Italian food stall serving pizza and pasta",
+          },
+          {
+            name: "Japan · Niigata rice, seafood and street bites",
+            photo: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=360&q=75",
+            alt: "Japanese stall serving Niigata seafood and rice dishes",
+          },
+          {
+            name: "Main stage · International singer live set",
+            photo: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=360&q=75",
+            alt: "International singer performing live on the festival stage",
           },
         ],
       },
@@ -1082,8 +1142,12 @@ const translationRows = [
         format: "Learn the meaning of the tea utensils and gestures, watch or take part in preparing a bowl, enjoy seasonal wagashi, and ask questions in a calm, welcoming setting.",
       },
       "International New Year food gathering": {
-        purpose: "Welcome the New Year by meeting food traditions and people from several communities. Browse the stalls at your own pace, buy food directly from vendors, and share a festive public gathering; the ticket reserves entry, not meals.",
-        format: "Browse the participating food stalls, meet vendors, and choose what to buy directly from them. The ticket is for entry only; stall menus and payment options vary, and the pictured dishes are examples.",
+        purpose: "Welcome the New Year with international food, live music, and people from several communities. Browse the stalls at your own pace and buy food directly from vendors; the ticket reserves entry and music, not meals.",
+        format: "Browse the participating food stalls, meet vendors, enjoy live music, and choose what to buy directly from them. The ticket covers entry and music only; stall menus and payment options vary.",
+      },
+      "International food festival at Niigata Station": {
+        purpose: "Discover international food traditions in the heart of Niigata, meet participating vendors, enjoy live music, and connect with visitors from around the world.",
+        format: "Enter through Niigata Station, browse the outdoor food stalls, enjoy scheduled performances, and purchase food and drinks directly from each vendor. The event runs from 11:00 AM to 7:00 PM.",
       },
     };
     let activeEventMenuCard = null;
@@ -1541,6 +1605,94 @@ const translationRows = [
         }
       }));
     };
+    const loadEventMedia = async (eventName) => {
+      const grid = document.getElementById("eventMediaGrid");
+      grid.textContent = translate("Loading community stories…");
+      try {
+        const params = new URLSearchParams({ event: eventName });
+        const response = await accountApiRequest(`/api/community?${params}`);
+        if (!response.posts.length) {
+          grid.innerHTML = `<p class="event-media-empty">${escapeHtml(translate("No photos or videos yet. Share the first memory from this table."))}</p>`;
+          return;
+        }
+        grid.innerHTML = response.posts.map((post) => {
+          const media = post.media_type.startsWith("video/")
+            ? `<video class="event-media-card-media" src="${escapeHtml(post.media_url)}" controls preload="metadata"></video>`
+            : `<img class="event-media-card-media" src="${escapeHtml(post.media_url)}" alt="${escapeHtml(post.caption)}" loading="lazy">`;
+          return `<article class="event-media-card">${media}<div class="event-media-card-body"><strong>${escapeHtml(post.name)}</strong><p>${escapeHtml(post.caption)}</p></div></article>`;
+        }).join("");
+      } catch (error) {
+        console.error("Could not load event media:", error);
+        grid.textContent = translate("Community stories could not be loaded. Please try again later.");
+      }
+    };
+    document.querySelectorAll("[data-wall-tab]").forEach((tab) => tab.addEventListener("click", () => {
+      document.querySelectorAll("[data-wall-tab]").forEach((item) => {
+        const active = item === tab;
+        item.classList.toggle("active", active);
+        item.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll("[data-wall-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.wallPanel !== tab.dataset.wallTab;
+      });
+      if (tab.dataset.wallTab === "photos" && currentCommentsEvent) {
+        loadEventMedia(currentCommentsEvent);
+      }
+    }));
+    document.getElementById("eventMediaForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const message = document.getElementById("eventMediaMessage");
+      const submitButton = form.querySelector("[type='submit']");
+      if (!signedInUser) {
+        message.textContent = translate("Log in or create an account before sharing a photo or video.");
+        message.classList.add("error");
+        message.style.display = "block";
+        setAuthMode("login");
+        document.getElementById("loginDialog").showModal();
+        return;
+      }
+      if (!form.reportValidity()) return;
+      const file = form.elements.media.files[0];
+      const allowedSizes = {
+        "image/jpeg": 5 * 1024 * 1024,
+        "image/png": 5 * 1024 * 1024,
+        "image/webp": 5 * 1024 * 1024,
+        "video/mp4": 20 * 1024 * 1024,
+        "video/webm": 20 * 1024 * 1024
+      };
+      if (!file || !allowedSizes[file.type] || file.size > allowedSizes[file.type]) {
+        message.textContent = translate("Choose a JPEG, PNG, or WebP photo up to 5 MB, or an MP4 or WebM video up to 20 MB.");
+        message.classList.add("error");
+        message.style.display = "block";
+        return;
+      }
+      const formData = new FormData(form);
+      formData.set("event", currentCommentsEvent);
+      submitButton.disabled = true;
+      message.classList.remove("error");
+      message.textContent = translate("Sharing your story…");
+      message.style.display = "block";
+      try {
+        await fetch("/api/community", {
+          method: "POST",
+          credentials: "same-origin",
+          body: formData
+        }).then(async (response) => {
+          const payload = await response.json();
+          if (!response.ok) throw new Error(payload.error || "Your post could not be shared.");
+        });
+        form.reset();
+        message.textContent = translate("Your post is now public. Thanks for sharing!");
+        await loadEventMedia(currentCommentsEvent);
+      } catch (error) {
+        console.error("Could not share event media:", error);
+        message.textContent = translate(error.message);
+        message.classList.add("error");
+      } finally {
+        submitButton.disabled = false;
+      }
+    });
     document.querySelectorAll("[data-comments]").forEach((link) => link.addEventListener("click", (event) => {
       event.preventDefault();
       const card = link.closest(".event-card");
@@ -1565,6 +1717,22 @@ const translationRows = [
       availability.textContent = eventHasPassed
         ? translate("Reviews are open. Please share a helpful, respectful note.")
         : translate("You can share a story after the event date.");
+      document.querySelectorAll("[data-wall-tab]").forEach((tab) => {
+        const active = tab.dataset.wallTab === "comments";
+        tab.classList.toggle("active", active);
+        tab.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll("[data-wall-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.wallPanel !== "comments";
+      });
+      const photoTab = document.querySelector('[data-wall-tab="photos"]');
+      photoTab.hidden = !eventHasPassed;
+      const eventMediaForm = document.getElementById("eventMediaForm");
+      eventMediaForm.hidden = !eventHasPassed;
+      const eventMediaMessage = document.getElementById("eventMediaMessage");
+      eventMediaMessage.style.display = "none";
+      eventMediaMessage.classList.remove("error");
+      eventMediaForm.reset();
       document.getElementById("commentsList").textContent = translate("Loading stories…");
       document.getElementById("commentsDialog").showModal();
       const params = new URLSearchParams({ event: eventName });
@@ -1683,6 +1851,26 @@ const translationRows = [
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.textContent = "☰";
     }));
+    const revealTargets = document.querySelectorAll(
+      ".welcome-heading, .welcome-card, .home-contact-inner, .section-heading, " +
+      ".event-card, .community-feed-wrap, .share-card, .about-image, .about-copy, " +
+      ".value-card, .host-copy, .host-requirements"
+    );
+    revealTargets.forEach((element, index) => {
+      element.dataset.reveal = index % 3 === 0 ? "left" : index % 3 === 1 ? "right" : "";
+    });
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -45px" });
+      revealTargets.forEach((element) => revealObserver.observe(element));
+    } else {
+      revealTargets.forEach((element) => element.classList.add("is-visible"));
+    }
     applyEventFilters();
     loadCommentCounts();
     loadCommunityPosts();

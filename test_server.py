@@ -202,6 +202,22 @@ class AccountServerTests(unittest.TestCase):
         self.assertIsNotNone(event)
         self.assertEqual(event.groups(), ("Pop-up event", "2027-01-01"))
 
+    def test_nigata_station_event_is_listed_for_calendar_date(self):
+        page = (server.ROOT / "index.html").read_text(encoding="utf-8")
+        event = re.search(
+            r'<article class="event-card" data-category="([^"]+)" data-date="([^"]+)" data-event="International food festival at Niigata Station".*?</article>',
+            page,
+            flags=re.DOTALL,
+        )
+        self.assertIsNotNone(event)
+        self.assertEqual(event.groups(), ("Food meetup", "2027-03-05"))
+        self.assertIn("Niigata Station", event.group(0))
+        self.assertIn("11:00 AM–7:00 PM", event.group(0))
+        self.assertIn("¥3,000", event.group(0))
+        for stall in ("Pakistan", "Bangladesh", "Nepal", "Italy", "Japan"):
+            self.assertIn(stall, event.group(0))
+        self.assertIn("international singer", event.group(0).lower())
+
     def test_new_year_event_menu_has_country_stall_photos(self):
         app = (server.ROOT / "app.js").read_text(encoding="utf-8")
         for country in ("Nepal", "Sri Lanka", "Bangladesh", "India", "Japan"):
@@ -220,8 +236,8 @@ class AccountServerTests(unittest.TestCase):
         )
         self.assertIsNotNone(new_year_event)
         self.assertIn('class="book-button"', new_year_event.group(0))
-        self.assertIn("<b>¥2,000</b> / person", new_year_event.group(0))
-        self.assertIn("purchased separately from each stall", new_year_event.group(0))
+        self.assertIn("<b>¥3,000</b> / person", new_year_event.group(0))
+        self.assertIn("purchased separately at each stall", new_year_event.group(0))
         self.assertIn('"/api/checkout"', app)
 
     def test_booking_buttons_are_clickable_and_require_login_before_booking(self):
@@ -461,6 +477,48 @@ class AccountServerTests(unittest.TestCase):
         with self.client.open(self.base_url + feed["posts"][0]["media_url"], timeout=5) as media:
             self.assertEqual(media.headers.get_content_type(), "image/jpeg")
             self.assertEqual(media.read(), image_bytes)
+
+    def test_event_wall_media_is_published_for_one_past_event(self):
+        boundary = "tablemates-event-wall"
+        image_bytes = b"\xff\xd8\xff" + b"event-photo"
+        body = (
+            f"--{boundary}\r\n"
+            'Content-Disposition: form-data; name="event"\r\n\r\n'
+            "Osaka after dark: a local food walk\r\n"
+            f"--{boundary}\r\n"
+            'Content-Disposition: form-data; name="caption"\r\n\r\n'
+            "The lantern street and the whole group!\r\n"
+            f"--{boundary}\r\n"
+            'Content-Disposition: form-data; name="media"; filename="night.jpg"\r\n'
+            "Content-Type: image/jpeg\r\n\r\n"
+        ).encode("utf-8") + image_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+
+        self.request_json(
+            "/api/register",
+            {"name": "Jamie", "email": "eventwall@example.com", "password": "A-private-demo-password"},
+        )
+        with patch.object(server, "japan_today", return_value=date(2027, 10, 25)):
+            status, _, response = self.request_raw(
+                "/api/community",
+                body,
+                f"multipart/form-data; boundary={boundary}",
+            )
+        self.assertEqual(status, 201)
+        post = json.loads(response)["post"]
+        self.assertEqual(post["event_name"], "Osaka after dark: a local food walk")
+
+        status, _, feed = self.request_json(
+            "/api/community?event=Osaka%20after%20dark%3A%20a%20local%20food%20walk"
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(len(feed["posts"]), 1)
+        self.assertEqual(feed["posts"][0]["caption"], "The lantern street and the whole group!")
+
+        status, _, other_feed = self.request_json(
+            "/api/community?event=Around%20the%20world%2C%20one%20dinner%20table"
+        )
+        self.assertEqual(status, 200)
+        self.assertEqual(other_feed["posts"], [])
 
     def test_community_media_rejects_mismatched_file_signatures(self):
         boundary = "tablemates-test-boundary"

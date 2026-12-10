@@ -23,9 +23,9 @@ The first run creates `data/tablemates.sqlite3`. It stores member accounts and p
 
 ## Stripe event checkout
 
-The site creates Stripe Checkout sessions in JPY. It uses server-side event prices, reserves up to eight seats per small-group event while checkout is open, and marks a booking paid only after Stripe confirms it. Adjust `EVENT_CAPACITIES` in `server.py` to each confirmed event's actual capacity before launch. The International New Year food gathering has a ¥2,000-per-person reservation ticket; food and drinks are purchased separately from each stall.
+The site creates Stripe Checkout sessions in JPY. It uses server-side event prices, reserves up to eight seats per small-group event while checkout is open, and marks a booking paid only after Stripe confirms it. Adjust `EVENT_CAPACITIES` in `server.py` to each confirmed event's actual capacity before launch. The International New Year food gathering and the Niigata Station international food festival have ¥3,000-per-person entry tickets; food and drinks are purchased separately from each stall.
 
-The displayed 2027 event dates and prices are sample placeholders. **Replace them with confirmed event details, prices, and capacities before enabling payment.** Checkout stays disabled unless all of the following are configured:
+The Niigata Station festival is scheduled for March 5, 2027, with the event details and ¥3,000 entry price confirmed for public display. Verify every event's date, price, and actual capacity before enabling payment; some other displayed event details may still be samples. Checkout stays disabled unless all of the following are configured:
 
 - `TABLEMATES_BOOKINGS_ENABLED=1`
 - `STRIPE_SECRET_KEY` — use an `sk_test_...` key while testing; only use a live key after launch checks.

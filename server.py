@@ -47,6 +47,7 @@ EVENT_DATES = {
     "Home flavors: a South Asian dinner": date(2027, 11, 2),
     "Sunday brunch: new in Tokyo": date(2027, 11, 8),
     "International New Year food gathering": date(2027, 1, 1),
+    "International food festival at Niigata Station": date(2027, 3, 5),
 }
 EVENT_PRICES = {
     "Osaka after dark: a local food walk": 5800,
@@ -60,7 +61,8 @@ EVENT_PRICES = {
     "Kyoto tea ceremony and seasonal sweets": 5200,
     "Home flavors: a South Asian dinner": 3000,
     "Sunday brunch: new in Tokyo": 2500,
-    "International New Year food gathering": 2000,
+    "International New Year food gathering": 3000,
+    "International food festival at Niigata Station": 3000,
 }
 EVENT_CAPACITIES = {event_name: 8 for event_name in EVENT_PRICES}
 GUEST_LANGUAGES = {"English", "日本語", "বাংলা", "नेपाली", "සිංහල", "Français"}
@@ -129,6 +131,7 @@ def initialize_database():
                 user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
                 name TEXT NOT NULL,
                 caption TEXT NOT NULL,
+                event_name TEXT,
                 filename TEXT NOT NULL UNIQUE,
                 media_type TEXT NOT NULL,
                 created_at TEXT NOT NULL
@@ -150,6 +153,15 @@ def initialize_database():
                 created_at TEXT NOT NULL
             );
             """
+        )
+        media_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(media_posts)")
+        }
+        if "event_name" not in media_columns:
+            connection.execute("ALTER TABLE media_posts ADD COLUMN event_name TEXT")
+        connection.execute(
+            "CREATE INDEX IF NOT EXISTS media_posts_event_idx "
+            "ON media_posts(event_name, created_at DESC)"
         )
 
 
@@ -367,12 +379,12 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                     "content_type": part.get_content_type().lower(),
                     "content": part.get_payload(decode=True) or b"",
                 }
-            elif field_name in ("caption",):
+            elif field_name in ("caption", "event"):
                 charset = part.get_content_charset() or "utf-8"
                 try:
                     fields[field_name] = (part.get_payload(decode=True) or b"").decode(charset)
                 except (LookupError, UnicodeDecodeError) as error:
-                    raise ValueError("The caption contains invalid text.") from error
+                    raise ValueError("The upload form contains invalid text.") from error
         if upload is None:
             raise ValueError("Choose a photo or video to share.")
         return fields, upload
@@ -589,14 +601,35 @@ class TableMatesHandler(BaseHTTPRequestHandler):
         if path == "/api/community":
             try:
                 with connect_database() as connection:
-                    posts = connection.execute(
-                        """
-                        SELECT id, name, caption, media_type, created_at
-                        FROM media_posts
-                        ORDER BY created_at DESC, id DESC
-                        LIMIT 60
-                        """
-                    ).fetchall()
+                    event_values = parse_qs(parsed_url.query, keep_blank_values=True).get("event", [])
+                    if len(event_values) > 1:
+                        self.send_json(400, {"error": "Choose one event."})
+                        return
+                    event_name = event_values[0] if event_values else None
+                    if event_name is not None and event_name not in EVENT_DATES:
+                        self.send_json(400, {"error": "Choose a valid event."})
+                        return
+                    if event_name:
+                        posts = connection.execute(
+                            """
+                            SELECT id, name, caption, event_name, media_type, created_at
+                            FROM media_posts
+                            WHERE event_name = ?
+                            ORDER BY created_at DESC, id DESC
+                            LIMIT 60
+                            """,
+                            (event_name,),
+                        ).fetchall()
+                    else:
+                        posts = connection.execute(
+                            """
+                            SELECT id, name, caption, event_name, media_type, created_at
+                            FROM media_posts
+                            WHERE event_name IS NULL
+                            ORDER BY created_at DESC, id DESC
+                            LIMIT 60
+                            """
+                        ).fetchall()
                 self.send_json(200, {
                     "posts": [
                         {
@@ -706,6 +739,13 @@ class TableMatesHandler(BaseHTTPRequestHandler):
             return
         fields, upload = self.read_multipart()
         caption = fields.get("caption", "").strip()
+        event_name = fields.get("event", "").strip() or None
+        if event_name:
+            event_date = EVENT_DATES.get(event_name)
+            if event_date is None:
+                raise ValueError("Choose a valid event.")
+            if event_date >= japan_today():
+                raise ValueError("You can share event photos after the event date.")
         if not caption or len(caption) > 280:
             raise ValueError("Write a caption between 1 and 280 characters.")
         if not upload["filename"]:
@@ -728,10 +768,10 @@ class TableMatesHandler(BaseHTTPRequestHandler):
             with connect_database() as connection:
                 connection.execute(
                     """
-                    INSERT INTO media_posts (id, user_id, name, caption, filename, media_type, created_at)
-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+                        INSERT INTO media_posts (id, user_id, name, caption, event_name, filename, media_type, created_at)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                     """,
-                    (post_id, user["id"], user["name"], caption, filename, media_type, created_at),
+                    (post_id, user["id"], user["name"], caption, event_name, filename, media_type, created_at),
                 )
         except sqlite3.Error:
             target.unlink(missing_ok=True)
@@ -741,6 +781,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                 "id": post_id,
                 "name": user["name"],
                 "caption": caption,
+                "event_name": event_name,
                 "media_type": media_type,
                 "created_at": created_at,
                 "media_url": f"/media/{post_id}",

@@ -286,10 +286,26 @@
             <div class="event-content">
               <div class="event-meta"><span>NIIGATA</span><span>Fri, Jan 1, 2027 · Time to be announced</span></div>
               <h3>International New Year food gathering</h3>
-              <p>Celebrate New Year's Day in Niigata with food stalls featuring flavors from around the world. Reserve your place with a ticket; food and drinks are purchased separately from each stall.</p>
+              <p>Celebrate New Year's Day in Niigata with international food stalls and live music. Reserve your place with a ¥3,000 entry ticket; food and drinks are purchased separately at each stall.</p>
               <button class="event-menu-trigger" type="button" data-event-menu>Event details →</button>
-              <div class="event-footer"><span class="event-price"><b>¥2,000</b> / person</span><button class="book-button">Book a seat</button></div>
-              <p class="event-payment-note">Food and drinks are paid to each stall directly. Cash, cards, and PayPay; options may vary by vendor.</p>
+              <div class="event-footer"><span class="event-price"><b>¥3,000</b> / person</span><button class="book-button">Book a seat</button></div>
+              <p class="event-payment-note">Entry and live music are included. Food and drinks are paid to each stall directly.</p>
+              <a class="card-reviews" href="#" data-comments><span class="star">★</span> <span data-review-count>0</span> stories <span>· Read & share</span></a>
+            </div>
+          </article>
+          <article class="event-card" data-category="Food meetup" data-date="2027-03-05" data-event="International food festival at Niigata Station">
+            <div class="event-photo">
+              <img src="https://images.unsplash.com/photo-1552912470-ee2e96439539?auto=format&fit=crop&w=900&q=85" alt="International food stalls gathered outside a station" loading="lazy">
+              <span class="category-tag">Food meetup</span><button class="save-button" aria-label="Save International food festival at Niigata Station to favorites">♡</button>
+            </div>
+            <div class="event-content">
+              <div class="event-meta"><span>NIIGATA STATION</span><span>Fri, Mar 5, 2027 · 11:00 AM–7:00 PM</span></div>
+              <h3>International food festival at Niigata Station</h3>
+              <p>Meet local and international food vendors around Niigata Station for a full day of tasting, live music, and community connection.</p>
+              <p class="event-payment-note"><b>Food stalls:</b> Pakistan, Bangladesh, Nepal, Italy, and Japan. An international singer will perform live on the main stage.</p>
+              <button class="event-menu-trigger" type="button" data-event-menu>Event details →</button>
+              <div class="event-footer"><span class="event-price"><b>¥3,000</b> / person</span><button class="book-button">Book a seat</button></div>
+              <p class="event-payment-note">Entry, live music, and the event program are included. Food and drinks are purchased directly from each stall.</p>
               <a class="card-reviews" href="#" data-comments><span class="star">★</span> <span data-review-count>0</span> stories <span>· Read & share</span></a>
             </div>
           </article>
@@ -504,21 +520,38 @@
     </form>
   </dialog>
 
-  <dialog id="commentsDialog" aria-labelledby="commentsTitle">
+  <dialog id="commentsDialog" class="event-wall-dialog" aria-labelledby="commentsTitle">
     <div class="modal-head"><div><h2 id="commentsTitle">Table stories</h2><p>Helpful notes from people who've been there. Be kind and keep it useful.</p></div><button class="close-modal" aria-label="Close">×</button></div>
     <div class="modal-body">
       <div class="event-details" id="commentsEventName"></div>
       <p class="auth-note" id="commentsAvailability" role="status"></p>
-      <div class="comments-list" id="commentsList"></div>
-      <form id="commentForm">
-        <div class="form-grid">
-          <div class="form-field"><label for="commentName">Your name</label><input id="commentName" name="name" required maxlength="80" placeholder="First name"></div>
-          <div class="form-field"><label for="commentRating">Your rating</label><select id="commentRating" name="rating"><option value="5">★★★★★ — Loved it</option><option value="4">★★★★☆ — Great</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Could improve</option><option value="1">★☆☆☆☆ — Not for me</option></select></div>
-          <div class="form-field full"><label for="commentText">Share a helpful note</label><textarea id="commentText" name="comment" required maxlength="500" placeholder="What should other guests know?"></textarea></div>
+      <div class="event-wall" id="eventWall">
+        <div class="event-wall-tabs" role="tablist" aria-label="Event wall">
+          <button class="event-wall-tab active" type="button" data-wall-tab="comments" role="tab" aria-selected="true" data-i18n="wallStories">Stories & comments</button>
+          <button class="event-wall-tab" type="button" data-wall-tab="photos" role="tab" aria-selected="false" data-i18n="wallPhotos">Photos & videos</button>
         </div>
-        <button class="button modal-submit" type="submit">Share your story</button>
-        <div class="form-message" role="status" aria-live="polite"></div>
-      </form>
+        <div class="event-wall-panel" data-wall-panel="comments">
+          <div class="comments-list" id="commentsList"></div>
+          <form id="commentForm">
+            <div class="form-grid">
+              <div class="form-field"><label for="commentName">Your name</label><input id="commentName" name="name" required maxlength="80" placeholder="First name"></div>
+              <div class="form-field"><label for="commentRating">Your rating</label><select id="commentRating" name="rating"><option value="5">★★★★★ — Loved it</option><option value="4">★★★★☆ — Great</option><option value="3">★★★☆☆ — Good</option><option value="2">★★☆☆☆ — Could improve</option><option value="1">★☆☆☆☆ — Not for me</option></select></div>
+              <div class="form-field full"><label for="commentText">Share a helpful note</label><textarea id="commentText" name="comment" required maxlength="500" placeholder="What should other guests know?"></textarea></div>
+            </div>
+            <button class="button modal-submit" type="submit">Share your story</button>
+            <div class="form-message" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+        <div class="event-wall-panel" data-wall-panel="photos" hidden>
+          <div class="event-media-grid" id="eventMediaGrid"></div>
+          <form id="eventMediaForm" class="event-media-form">
+            <div class="form-field"><label for="eventMediaFile">Photo or video</label><input id="eventMediaFile" name="media" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required></div>
+            <div class="form-field"><label for="eventMediaCaption">Add a caption</label><textarea id="eventMediaCaption" name="caption" maxlength="280" required placeholder="Tell everyone about this moment."></textarea></div>
+            <button class="button modal-submit" type="submit">Share from this event</button>
+            <div class="form-message" id="eventMediaMessage" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
     </div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
