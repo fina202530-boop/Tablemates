@@ -8,18 +8,21 @@ From this folder, run:
 python server.py
 ```
 
-Then open <http://127.0.0.1:8000>. Do not open `index.html` directly or use a static preview such as VS Code Live Server; registration and login require the Python server to serve both the site and its account API from the same address.
+Then open <http://127.0.0.1:8000>. Do not open `index.html` directly or use a static preview such as VS Code Live Server; registration and login require the Python server to serve both the site and its account API.
 
-The first run creates `data/tablemates.sqlite3`. It stores member accounts and password hashes; raw passwords are never stored. Keep this folder's `data` directory backed up to preserve local accounts.
+Without `DATABASE_URL`, the first run creates `data/tablemates.sqlite3`. With `DATABASE_URL`, the app uses PostgreSQL instead. Both databases store salted PBKDF2 password hashes; raw passwords are never stored. Keep local `data` backups if you want to preserve local SQLite accounts.
 
 ## Deploy on Render
 
-`render.yaml` configures the Python web service, HTTPS-only session cookies, and a persistent disk for the SQLite database and community uploads. Render's persistent disk requires a paid service plan; review current prices and the disk terms in your Render account before creating the service.
+`render.yaml` configures a Python API Web Service, a Static Site matching the current `tablemates-ja16.onrender.com` hostname, a PostgreSQL database, HTTPS session cookies, and a persistent disk for community uploads. PostgreSQL stores accounts, sessions, comments, and bookings; the disk stores uploaded photos and videos. The Web Service and persistent disk are retained from the existing configuration, and the PostgreSQL plan is paid. Review all current Render plan and storage prices before creating or syncing the Blueprint. No Render resource is created by running this project locally.
 
-1. Put **only the contents of this project folder** in a dedicated GitHub repository. Do not connect or publish a home directory or parent repository that contains unrelated personal files.
-2. In Render, choose **New + → Blueprint**, connect that dedicated repository, and review the `tablemates-japan` web service and persistent disk from `render.yaml`.
-3. Confirm the plan and disk cost, then create the service. Render builds and deploys the app and provides its public `onrender.com` URL.
-4. Open the URL and test the home page, account registration, login, logout, event comments, and community feed. The SQLite database and uploaded media live on `/var/data` and persist across deploys while the disk remains attached.
+1. Make sure the GitHub repository contains only this project; do not connect a home directory or parent folder with unrelated files.
+2. In Render, choose **New + → Blueprint** and connect this repository. Review the `tablemates-japan` API service, `tablemates-ja16` Static Site, `tablemates-db` PostgreSQL database, and persistent upload disk.
+3. Before confirming, check the current prices for the `0.5c-512mb` Web Service, its disk, and the PostgreSQL `0.1c-256mb` plan. A paid database is required for a persistent managed PostgreSQL database; the existing Web Service and disk settings may also incur charges.
+4. The Blueprint wires these environment values automatically: `DATABASE_URL` (PostgreSQL connection string), `TABLEMATES_API_URL` (API host for the frontend build), `TABLEMATES_ALLOWED_ORIGIN` (frontend origin for CORS), and `TABLEMATES_BASE_URL` (frontend URL for Stripe return links). It also configures `TABLEMATES_DATA_DIR=/var/data` and `TABLEMATES_SECURE_COOKIES=1`. Do not paste database credentials into source files.
+5. After deployment, open the Static Site URL and test registration, login, logout, `/api/me`, event comments, community posts, and the `/health` endpoint on the API service. Check Render logs if the health check or API requests fail.
+
+The PostgreSQL database starts empty; the existing local `data/tablemates.sqlite3` is not automatically copied to Render. The Static Site service name in the Blueprint is based on the provided live URL. If its name in your Render dashboard is different, update the Static Site name and its `fromService` references in `render.yaml` before creating/syncing the Blueprint.
 
 ## Stripe event checkout
 
@@ -30,19 +33,19 @@ The Niigata Station festival is scheduled for March 5, 2027, with the event deta
 - `TABLEMATES_BOOKINGS_ENABLED=1`
 - `STRIPE_SECRET_KEY` — use an `sk_test_...` key while testing; only use a live key after launch checks.
 - `STRIPE_WEBHOOK_SECRET` — configure the webhook signing secret for `/api/stripe/webhook`.
-- `TABLEMATES_BASE_URL` — the public HTTPS URL of this site, with no trailing slash.
+- `TABLEMATES_BASE_URL` — the public HTTPS URL of the frontend, with no trailing slash (set automatically by the Blueprint).
 
-In Stripe, send the `checkout.session.completed` and `checkout.session.expired` events to `https://<your-site>/api/stripe/webhook`. Keep keys in your local shell or deployment environment settings; never put them in the repository or share them in chat. Test a successful checkout and an abandoned checkout before enabling live payments. Stripe handles card entry; this site never stores card details. Use `python server.py --list-bookings` to review bookings and payment status.
+In Stripe, send the `checkout.session.completed` and `checkout.session.expired` events to `https://<your-api-service>/api/stripe/webhook`. Keep keys in your local shell or deployment environment settings; never put them in the repository or share them in chat. Test a successful checkout and an abandoned checkout before enabling live payments. Stripe handles card entry; this site never stores card details. Use `python server.py --list-bookings` to review bookings and payment status.
 
 ## Community photos and videos
 
 Signed-in members can publish one JPEG, PNG, or WebP photo (up to 5 MB) or MP4/WebM video (up to 20 MB) with a caption. Posts become public immediately; anyone can browse them. The files are stored on the persistent data disk, not in the source repository. Use the removal contact link on a post to request that it be taken down.
 
-This is a small demo using Python's built-in HTTP server and SQLite. Before using it for a high-traffic or business-critical service, add production-grade request throttling, media moderation/reporting, monitoring, backups, and a supported production application server/database. The configured disk is limited to 1 GB, so plan media retention or object storage before broad public use.
+This is a small demo using Python's built-in HTTP server, PostgreSQL in production, and SQLite for local development. Before using it for a high-traffic or business-critical service, add production-grade request throttling, media moderation/reporting, monitoring, backups, and a supported production application server. The configured upload disk is limited to 1 GB, so plan media retention or object storage before broad public use.
 
 ## Event comments
 
-Visitors can read comments for each event, and the comment form becomes available after that event's listed date in Japan time. Comments are stored in SQLite and persist with the local database or Render persistent disk. Reviews are public and are not verified against bookings. When editing the event cards in `index.html`, keep the event names and dates in sync with `EVENT_DATES` in `server.py`.
+Visitors can read comments for each event, and the comment form becomes available after that event's listed date in Japan time. Comments are stored in the configured database. Reviews are public and are not verified against bookings. When editing the event cards in `index.html`, keep the event names and dates in sync with `EVENT_DATES` in `server.py`.
 
 To see who has registered and when each member last logged in, open a second terminal in this folder and run:
 

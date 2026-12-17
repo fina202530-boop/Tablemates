@@ -10,11 +10,13 @@ import unittest
 from datetime import date
 from pathlib import Path
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from unittest.mock import patch
 
 from http.server import ThreadingHTTPServer
 
+import build_frontend
 import server
 
 
@@ -146,6 +148,84 @@ class AccountServerTests(unittest.TestCase):
             )
         self.assertEqual(status, 201)
         self.assertIn("Secure", headers["Set-Cookie"])
+        self.assertIn("SameSite=None", headers["Set-Cookie"])
+
+    def test_configured_frontend_origin_can_register_with_credentialed_cors(self):
+        frontend_origin = "https://tablemates-ja16.onrender.com"
+        request = Request(
+            self.base_url + "/api/register",
+            data=json.dumps({
+                "name": "Cross-Origin Member",
+                "email": "cors@example.com",
+                "password": "A-private-demo-password",
+            }).encode(),
+            headers={
+                "Content-Type": "application/json",
+                "Origin": frontend_origin,
+            },
+        )
+        with patch.dict("os.environ", {"TABLEMATES_ALLOWED_ORIGIN": frontend_origin}):
+            with self.client.open(request, timeout=5) as response:
+                payload = json.load(response)
+                self.assertEqual(response.status, 201)
+                self.assertEqual(response.headers["Access-Control-Allow-Origin"], frontend_origin)
+                self.assertEqual(response.headers["Access-Control-Allow-Credentials"], "true")
+                self.assertIn("HttpOnly", response.headers["Set-Cookie"])
+        self.assertEqual(payload["user"]["email"], "cors@example.com")
+
+    def test_cors_preflight_allows_only_configured_frontend_api_requests(self):
+        frontend_origin = "https://tablemates-ja16.onrender.com"
+        request = Request(
+            self.base_url + "/api/login",
+            method="OPTIONS",
+            headers={
+                "Origin": frontend_origin,
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type",
+            },
+        )
+        with patch.dict("os.environ", {"TABLEMATES_ALLOWED_ORIGIN": frontend_origin}):
+            with self.client.open(request, timeout=5) as response:
+                self.assertEqual(response.status, 204)
+                self.assertEqual(response.headers["Access-Control-Allow-Origin"], frontend_origin)
+                self.assertEqual(response.headers["Access-Control-Allow-Credentials"], "true")
+                self.assertIn("POST", response.headers["Access-Control-Allow-Methods"])
+
+    def test_health_endpoint_checks_database_connectivity(self):
+        status, _, response = self.request_json("/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(response, {"status": "ok"})
+
+    def test_postgresql_adapter_translates_placeholders_and_reservation_lock(self):
+        class RecordingConnection:
+            def __init__(self):
+                self.statements = []
+
+            def execute(self, statement, parameters):
+                self.statements.append((statement, parameters))
+
+        raw_connection = RecordingConnection()
+        connection = server.PostgreSQLConnection(raw_connection)
+        connection.execute("SELECT id FROM users WHERE email = ?", ("member@example.com",))
+        connection.execute("BEGIN IMMEDIATE")
+        self.assertEqual(
+            raw_connection.statements,
+            [
+                ("SELECT id FROM users WHERE email = %s", ("member@example.com",)),
+                ("LOCK TABLE bookings IN EXCLUSIVE MODE", ()),
+            ],
+        )
+
+    def test_frontend_build_uses_the_render_api_host(self):
+        with tempfile.TemporaryDirectory() as output_directory:
+            with patch.dict("os.environ", {"TABLEMATES_API_URL": "tablemates-japan.onrender.com"}):
+                with patch.object(build_frontend, "OUTPUT_DIR", Path(output_directory)):
+                    build_frontend.main()
+            config = (Path(output_directory) / "config.js").read_text(encoding="utf-8")
+        self.assertEqual(
+            config.strip(),
+            'window.TABLEMATES_API_URL = "https://tablemates-japan.onrender.com";',
+        )
 
     def test_event_date_catalog_matches_the_website_cards(self):
         page = (server.ROOT / "index.html").read_text(encoding="utf-8")
@@ -473,8 +553,8 @@ class AccountServerTests(unittest.TestCase):
         status, _, feed = self.request_json("/api/community")
         self.assertEqual(status, 200)
         self.assertEqual(feed["posts"][0]["caption"], "A shared table in Osaka.")
-        self.assertTrue(feed["posts"][0]["media_url"].startswith("/media/"))
-        with self.client.open(self.base_url + feed["posts"][0]["media_url"], timeout=5) as media:
+        self.assertEqual(urlsplit(feed["posts"][0]["media_url"]).path, f"/media/{post['id']}")
+        with self.client.open(feed["posts"][0]["media_url"], timeout=5) as media:
             self.assertEqual(media.headers.get_content_type(), "image/jpeg")
             self.assertEqual(media.read(), image_bytes)
 
@@ -547,14 +627,16 @@ class AccountServerTests(unittest.TestCase):
     def test_website_assets_are_served(self):
         for path, content_type in (
             ("/styles.css", "text/css; charset=utf-8"),
+            ("/video/tablemates.mp4", "video/mp4"),
             ("/app.js", "text/javascript; charset=utf-8"),
         ):
             with self.subTest(path=path):
                 with self.client.open(self.base_url + path, timeout=5) as response:
                     self.assertEqual(response.status, 200)
                     self.assertEqual(response.headers.get_content_type(), content_type.split(";")[0])
-                    self.assertEqual(response.headers.get_content_charset(), "utf-8")
-                    self.assertTrue(response.read())
+                    if content_type.endswith("utf-8"):
+                        self.assertEqual(response.headers.get_content_charset(), "utf-8")
+                    self.assertTrue(response.read(1))
 
     def test_japanese_is_default_and_all_added_copy_has_complete_translations(self):
         page = (server.ROOT / "index.html").read_text(encoding="utf-8")

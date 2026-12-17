@@ -20,10 +20,22 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import parse_qs, urlencode, unquote, urlsplit
 from urllib.request import Request, urlopen
 
+try:
+    import psycopg
+    from psycopg.rows import dict_row
+except ImportError:
+    psycopg = None
+    dict_row = None
+
 
 ROOT = Path(__file__).resolve().parent
 DATA_DIR = Path(os.environ.get("TABLEMATES_DATA_DIR", ROOT / "data"))
 DATABASE = DATA_DIR / "tablemates.sqlite3"
+DATABASE_ERRORS = (sqlite3.Error,) + ((psycopg.Error,) if psycopg else ())
+DATABASE_INTEGRITY_ERRORS = (sqlite3.IntegrityError,) + (
+    (psycopg.IntegrityError,) if psycopg else ()
+)
+DATABASE_RUNTIME_ERRORS = (RuntimeError,) + DATABASE_ERRORS
 SESSION_COOKIE = "tablemates_session"
 SESSION_DAYS = 30
 PASSWORD_ITERATIONS = 310_000
@@ -83,9 +95,16 @@ def utc_now():
 @contextmanager
 def connect_database():
     DATA_DIR.mkdir(parents=True, exist_ok=True)
-    connection = sqlite3.connect(DATABASE, timeout=10)
-    connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON")
+    if os.environ.get("DATABASE_URL"):
+        if psycopg is None:
+            raise RuntimeError("Install the psycopg[binary] package to use DATABASE_URL.")
+        connection = PostgreSQLConnection(
+            psycopg.connect(os.environ["DATABASE_URL"], row_factory=dict_row)
+        )
+    else:
+        connection = sqlite3.connect(DATABASE, timeout=10)
+        connection.row_factory = sqlite3.Row
+        connection.execute("PRAGMA foreign_keys = ON")
     try:
         yield connection
         connection.commit()
@@ -96,7 +115,94 @@ def connect_database():
         connection.close()
 
 
+class PostgreSQLConnection:
+    def __init__(self, connection):
+        self.connection = connection
+
+    def execute(self, statement, parameters=()):
+        statement = statement.replace("BEGIN IMMEDIATE", "LOCK TABLE bookings IN EXCLUSIVE MODE")
+        return self.connection.execute(statement.replace("?", "%s"), parameters)
+
+    def commit(self):
+        self.connection.commit()
+
+    def rollback(self):
+        self.connection.rollback()
+
+    def close(self):
+        self.connection.close()
+
+
 def initialize_database():
+    if os.environ.get("DATABASE_URL"):
+        statements = (
+            """
+            CREATE TABLE IF NOT EXISTS users (
+                id TEXT PRIMARY KEY,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE,
+                password_salt BYTEA NOT NULL,
+                password_hash BYTEA NOT NULL,
+                created_at TEXT NOT NULL,
+                last_login_at TEXT
+            )
+            """,
+            """
+            CREATE TABLE IF NOT EXISTS sessions (
+                token_hash BYTEA PRIMARY KEY,
+                user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                expires_at TEXT NOT NULL
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS sessions_expiry_idx ON sessions(expires_at)",
+            """
+            CREATE TABLE IF NOT EXISTS event_comments (
+                id TEXT PRIMARY KEY,
+                event_name TEXT NOT NULL,
+                name TEXT NOT NULL,
+                rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                comment TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS event_comments_event_idx ON event_comments(event_name, created_at DESC)",
+            """
+            CREATE TABLE IF NOT EXISTS media_posts (
+                id TEXT PRIMARY KEY,
+                user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                name TEXT NOT NULL,
+                caption TEXT NOT NULL,
+                event_name TEXT,
+                filename TEXT NOT NULL UNIQUE,
+                media_type TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """,
+            "CREATE INDEX IF NOT EXISTS media_posts_created_idx ON media_posts(created_at DESC)",
+            """
+            CREATE TABLE IF NOT EXISTS bookings (
+                id TEXT PRIMARY KEY,
+                event_name TEXT NOT NULL,
+                event_date TEXT NOT NULL,
+                guest_name TEXT NOT NULL,
+                guest_email TEXT NOT NULL,
+                guest_language TEXT NOT NULL,
+                guest_count INTEGER NOT NULL,
+                total_jpy INTEGER NOT NULL,
+                status TEXT NOT NULL,
+                stripe_session_id TEXT UNIQUE,
+                expires_at TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+            """,
+            "ALTER TABLE media_posts ADD COLUMN IF NOT EXISTS event_name TEXT",
+            "CREATE INDEX IF NOT EXISTS media_posts_event_idx ON media_posts(event_name, created_at DESC)",
+        )
+        with connect_database() as connection:
+            for statement in statements:
+                connection.execute(statement)
+        return
+
     with connect_database() as connection:
         connection.executescript(
             """
@@ -213,6 +319,8 @@ def public_base_url():
             configured_url = f"http://{host}:{port}"
         else:
             return ""
+    elif "://" not in configured_url:
+        configured_url = f"https://{configured_url}"
     try:
         parsed_url = urlsplit(configured_url)
         hostname = parsed_url.hostname
@@ -233,6 +341,32 @@ def public_base_url():
     if parsed_url.scheme == "http" and hostname in ("127.0.0.1", "localhost", "::1"):
         return configured_url
     return ""
+
+
+def configured_allowed_origin():
+    configured_origin = os.environ.get("TABLEMATES_ALLOWED_ORIGIN", "").strip().rstrip("/")
+    if not configured_origin:
+        return ""
+    if "://" not in configured_origin:
+        configured_origin = f"https://{configured_origin}"
+    try:
+        parsed_origin = urlsplit(configured_origin)
+        hostname = parsed_origin.hostname
+        parsed_origin.port
+    except ValueError:
+        return ""
+    if (
+        not hostname
+        or parsed_origin.username
+        or parsed_origin.password
+        or parsed_origin.path not in ("", "/")
+        or parsed_origin.query
+        or parsed_origin.fragment
+        or parsed_origin.scheme not in ("https", "http")
+        or (parsed_origin.scheme == "http" and hostname not in ("127.0.0.1", "localhost", "::1"))
+    ):
+        return ""
+    return f"{parsed_origin.scheme}://{parsed_origin.netloc}"
 
 
 def stripe_api_request(method, path, data=None, idempotency_key=None):
@@ -320,6 +454,11 @@ class TableMatesHandler(BaseHTTPRequestHandler):
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "same-origin")
         self.send_header("Cache-Control", "no-store")
+        origin = self.headers.get("Origin")
+        if self.path.startswith("/api/") and origin and self.request_origin_is_allowed():
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Credentials", "true")
+            self.send_header("Vary", "Origin")
         super().end_headers()
 
     def send_json(self, status, payload, extra_headers=None):
@@ -424,9 +563,27 @@ class TableMatesHandler(BaseHTTPRequestHandler):
             raise ValueError("The request is empty or too large.")
         return self.rfile.read(length)
 
-    def request_origin_is_local(self):
+    def request_origin_is_allowed(self):
         origin = self.headers.get("Origin")
-        return origin is None or urlsplit(origin).netloc == self.headers.get("Host")
+        if origin is None:
+            return True
+        try:
+            parsed_origin = urlsplit(origin)
+        except ValueError:
+            return False
+        if parsed_origin.netloc.casefold() == self.headers.get("Host", "").casefold():
+            return parsed_origin.scheme in ("http", "https") and not parsed_origin.path
+        return origin.rstrip("/") == configured_allowed_origin()
+
+    def public_api_url(self):
+        configured_url = os.environ.get("TABLEMATES_API_URL", "").strip().rstrip("/")
+        if configured_url:
+            if "://" not in configured_url:
+                configured_url = f"https://{configured_url}"
+            return configured_url
+        forwarded_proto = self.headers.get("X-Forwarded-Proto", "").split(",", 1)[0].strip()
+        scheme = forwarded_proto if forwarded_proto in ("http", "https") else "http"
+        return f"{scheme}://{self.headers.get('Host', '127.0.0.1')}"
 
     def get_session_token(self):
         cookie_header = self.headers.get("Cookie")
@@ -536,16 +693,27 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                 "INSERT INTO sessions (token_hash, user_id, expires_at) VALUES (?, ?, ?)",
                 (hash_session_token(token), user_id, expires_at.isoformat(timespec="seconds")),
             )
+        secure_cookie = os.environ.get("TABLEMATES_SECURE_COOKIES") == "1"
+        same_site = "None" if secure_cookie else "Lax"
         cookie = (
-            f"{SESSION_COOKIE}={token}; Path=/; HttpOnly; SameSite=Lax; "
+            f"{SESSION_COOKIE}={token}; Path=/; HttpOnly; SameSite={same_site}; "
             f"Max-Age={SESSION_DAYS * 24 * 60 * 60}"
-            f"{'; Secure' if os.environ.get('TABLEMATES_SECURE_COOKIES') == '1' else ''}"
+            f"{'; Secure' if secure_cookie else ''}"
         )
         return [("Set-Cookie", cookie)]
 
     def do_GET(self):
         parsed_url = urlsplit(self.path)
         path = unquote(parsed_url.path)
+        if path == "/health":
+            try:
+                with connect_database() as connection:
+                    connection.execute("SELECT 1")
+                self.send_json(200, {"status": "ok"})
+            except DATABASE_ERRORS:
+                self.log_error("Health check could not reach the account database.")
+                self.send_json(503, {"status": "unavailable"})
+            return
         if path.startswith("/media/"):
             self.serve_media(path.removeprefix("/media/"))
             return
@@ -594,7 +762,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                         "guest_count": booking["guest_count"],
                     },
                 })
-            except (RuntimeError, sqlite3.Error):
+            except DATABASE_RUNTIME_ERRORS:
                 self.log_error("Stripe checkout confirmation failed.")
                 self.send_json(502, {"error": "Your payment is still being confirmed. Check your email before trying again."})
             return
@@ -634,12 +802,12 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                     "posts": [
                         {
                             **dict(post),
-                            "media_url": f"/media/{post['id']}",
+                            "media_url": f"{self.public_api_url()}/media/{post['id']}",
                         }
                         for post in posts
                     ]
                 })
-            except sqlite3.Error:
+            except DATABASE_ERRORS:
                 self.log_error("Community media database request failed.")
                 self.send_json(500, {"error": "Community posts are temporarily unavailable."})
             return
@@ -651,9 +819,9 @@ class TableMatesHandler(BaseHTTPRequestHandler):
             try:
                 with connect_database() as connection:
                     count = connection.execute(
-                        "SELECT COUNT(*) FROM event_comments WHERE event_name = ?",
+                        "SELECT COUNT(*) AS count FROM event_comments WHERE event_name = ?",
                         (events[0],),
-                    ).fetchone()[0]
+                    ).fetchone()["count"]
                     comments = connection.execute(
                         """
                         SELECT name, rating, comment, created_at
@@ -665,23 +833,25 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                         (events[0],),
                     ).fetchall()
                 self.send_json(200, {"count": count, "comments": [dict(comment) for comment in comments]})
-            except sqlite3.Error:
+            except DATABASE_ERRORS:
                 self.log_error("Event comment database request failed.")
                 self.send_json(500, {"error": "Event comments are temporarily unavailable."})
             return
         static_files = {
-            "/": ("index.html", "text/html; charset=utf-8"),
-            "/index.html": ("index.html", "text/html; charset=utf-8"),
-            "/image.jpg": ("image.jpg", "image/jpeg"),
-            "/styles.css": ("styles.css", "text/css; charset=utf-8"),
-            "/app.js": ("app.js", "text/javascript; charset=utf-8"),
+            "/": (Path("index.html"), "text/html; charset=utf-8"),
+            "/index.html": (Path("index.html"), "text/html; charset=utf-8"),
+            "/image.jpg": (Path("image.jpg"), "image/jpeg"),
+            "/styles.css": (Path("styles.css"), "text/css; charset=utf-8"),
+            "/config.js": (Path("config.js"), "text/javascript; charset=utf-8"),
+            "/app.js": (Path("app.js"), "text/javascript; charset=utf-8"),
+            "/video/tablemates.mp4": (Path("video") / "tablemates.mp4", "video/mp4"),
         }
         if path not in static_files:
             self.send_error(404)
             return
         filename, content_type = static_files[path]
         target = (ROOT / filename).resolve()
-        if target.parent != ROOT or not target.is_file():
+        if target.parent != (ROOT / filename).parent.resolve() or not target.is_file():
             self.send_error(404)
             return
         body = target.read_bytes()
@@ -691,6 +861,27 @@ class TableMatesHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_OPTIONS(self):
+        requested_method = self.headers.get("Access-Control-Request-Method", "").upper()
+        requested_headers = {
+            header.strip().lower()
+            for header in self.headers.get("Access-Control-Request-Headers", "").split(",")
+            if header.strip()
+        }
+        if (
+            not self.path.startswith("/api/")
+            or not self.request_origin_is_allowed()
+            or requested_method not in ("GET", "POST")
+            or not requested_headers.issubset({"content-type"})
+        ):
+            self.send_json(403, {"error": "This request origin or method is not allowed."})
+            return
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.send_header("Access-Control-Max-Age", "600")
+        self.end_headers()
+
     def do_POST(self):
         path = urlsplit(self.path).path
         if not path.startswith("/api/"):
@@ -699,9 +890,9 @@ class TableMatesHandler(BaseHTTPRequestHandler):
         if path == "/api/stripe/webhook":
             self.process_stripe_webhook()
             return
-        if not self.request_origin_is_local():
+        if not self.request_origin_is_allowed():
             self.discard_request_body()
-            self.send_json(403, {"error": "This local account server only accepts requests from this site."})
+            self.send_json(403, {"error": "This account server only accepts requests from the configured website."})
             return
         try:
             if path == "/api/register":
@@ -724,9 +915,9 @@ class TableMatesHandler(BaseHTTPRequestHandler):
         except RuntimeError as error:
             self.log_error("Stripe checkout request failed: %s", error)
             self.send_json(502, {"error": str(error)})
-        except sqlite3.Error:
+        except DATABASE_ERRORS:
             self.log_error("Account database request failed.")
-            self.send_json(500, {"error": "The local account database is unavailable. Check the server console."})
+            self.send_json(500, {"error": "The account database is unavailable. Check the server logs."})
         except OSError:
             self.log_error("Community media storage request failed.")
             self.send_json(500, {"error": "The photo or video could not be saved. Check the server storage."})
@@ -773,7 +964,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                     """,
                     (post_id, user["id"], user["name"], caption, event_name, filename, media_type, created_at),
                 )
-        except sqlite3.Error:
+        except DATABASE_ERRORS:
             target.unlink(missing_ok=True)
             raise
         self.send_json(201, {
@@ -784,7 +975,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                 "event_name": event_name,
                 "media_type": media_type,
                 "created_at": created_at,
-                "media_url": f"/media/{post_id}",
+                "media_url": f"{self.public_api_url()}/media/{post_id}",
             }
         })
 
@@ -825,12 +1016,12 @@ class TableMatesHandler(BaseHTTPRequestHandler):
             connection.execute("BEGIN IMMEDIATE")
             reserved_seats = connection.execute(
                 """
-                SELECT COALESCE(SUM(guest_count), 0)
+                SELECT COALESCE(SUM(guest_count), 0) AS reserved_seats
                 FROM bookings
                 WHERE event_name = ? AND status IN ('creating_checkout', 'pending_payment')
                 """,
                 (event_name,),
-            ).fetchone()[0]
+            ).fetchone()["reserved_seats"]
             if reserved_seats + guest_count > EVENT_CAPACITIES[event_name]:
                 raise ValueError("This event does not have enough seats for your group.")
             connection.execute(
@@ -929,7 +1120,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                 if not self.mark_booking_paid(session):
                     self.send_json(400, {"error": "The completed checkout does not match a pending booking."})
                     return
-            except sqlite3.Error:
+            except DATABASE_ERRORS:
                 self.log_error("Stripe webhook could not update a booking.")
                 self.send_json(500, {"error": "The booking could not be updated."})
                 return
@@ -937,7 +1128,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
             session = (event.get("data") or {}).get("object") or {}
             try:
                 self.mark_booking_expired(session)
-            except sqlite3.Error:
+            except DATABASE_ERRORS:
                 self.log_error("Stripe webhook could not expire a booking.")
                 self.send_json(500, {"error": "The booking could not be updated."})
                 return
@@ -1013,7 +1204,7 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                     """,
                     (user_id, name, email, salt, password_hash, created_at, created_at),
                 )
-            except sqlite3.IntegrityError:
+            except DATABASE_INTEGRITY_ERRORS:
                 self.send_json(409, {"error": "An account with this email already exists. Choose Log in instead."})
                 return
         user = {"id": user_id, "name": name, "email": email, "created_at": created_at}
@@ -1057,7 +1248,8 @@ class TableMatesHandler(BaseHTTPRequestHandler):
                     (hash_session_token(token),),
                 )
         clear_cookie = (
-            f"{SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0"
+            f"{SESSION_COOKIE}=; Path=/; HttpOnly; "
+            f"SameSite={'None' if os.environ.get('TABLEMATES_SECURE_COOKIES') == '1' else 'Lax'}; Max-Age=0"
             f"{'; Secure' if os.environ.get('TABLEMATES_SECURE_COOKIES') == '1' else ''}"
         )
         self.send_json(200, {"ok": True}, [("Set-Cookie", clear_cookie)])
@@ -1126,7 +1318,10 @@ def main():
         return
     server = ThreadingHTTPServer((args.host, args.port), TableMatesHandler)
     print(f"TableMates is running on {args.host}:{args.port}")
-    print(f"Member database: {DATABASE}")
+    if os.environ.get("DATABASE_URL"):
+        print("Member database: PostgreSQL (DATABASE_URL)")
+    else:
+        print(f"Member database: {DATABASE}")
     if args.host in ("127.0.0.1", "localhost"):
         print("Local development only. Do not expose this server to the internet.")
     else:

@@ -258,10 +258,10 @@ const translationRows = [
       ["Your seat is held! This demo doesn't process real payments. A secure checkout would be connected here for card or konbini payment.", "席を確保しました。このデモでは実際の支払いは処理されません。ここにカードまたはコンビニ決済を接続できます。", "আপনার আসন রাখা হয়েছে! এই ডেমোতে প্রকৃত পেমেন্ট হয় না। এখানে কার্ড বা কনবিনি পেমেন্ট যুক্ত করা যাবে।", "तपाईंको सिट सुरक्षित भयो! यो डेमोले वास्तविक भुक्तानी गर्दैन। यहाँ कार्ड वा कोन्बिनी भुक्तानी जोड्न सकिन्छ।", "ඔබේ ආසනය වෙන් කර ඇත! මෙම ආදර්ශය සැබෑ ගෙවීම් සිදු නොකරයි. මෙහි කාඩ්පත් හෝ කොන්බිනි ගෙවීම් සම්බන්ධ කළ හැක.", "Votre place est réservée ! Cette démo ne traite pas de vrais paiements. Un paiement sécurisé par carte ou konbini serait connecté ici."],
       ["Saved to your favorites. Log in to keep it for later.", "お気に入りに保存しました。後で見るにはログインしてください。", "পছন্দের তালিকায় রাখা হয়েছে। পরে দেখতে লগ ইন করুন।", "मनपर्नेमा सुरक्षित भयो। पछि हेर्न लग इन गर्नुहोस्।", "ඔබේ ප්‍රියතමයන්ට එක් කළා. පසුව බැලීමට පිවිසෙන්න.", "Ajouté aux favoris. Connectez-vous pour le conserver."],
       ["Removed from your favorites.", "お気に入りから削除しました。", "পছন্দের তালিকা থেকে সরানো হয়েছে।", "मनपर्नेबाट हटाइयो।", "ඔබේ ප්‍රියතමයන්ගෙන් ඉවත් කළා.", "Retiré de vos favoris."],
-      ["Connected to the local SQLite member database. Passwords are stored as one-way hashes, never readable text.", "ローカルSQLite会員データベースに接続しました。パスワードは読み取れない一方向ハッシュで保存されます。", "স্থানীয় SQLite সদস্য ডেটাবেসে সংযুক্ত। পাসওয়ার্ড একমুখী হ্যাশ হিসেবে রাখা হয়, পাঠযোগ্য টেক্সট হিসেবে নয়।", "स्थानीय SQLite सदस्य डाटाबेसमा जडान भयो। पासवर्ड पढ्न मिल्ने पाठमा नभई एकतर्फी ह्यासका रूपमा सुरक्षित हुन्छ।", "දේශීය SQLite සාමාජික දත්තගබඩාවට සම්බන්ධයි. මුරපද කියවිය හැකි පාඨයක් නොව එක්-මාර්ග හැෂ් ලෙස සුරැකේ.", "Connecté à la base SQLite locale. Les mots de passe sont stockés sous forme de hachages irréversibles."],
-      ["Local account database is offline. Start the website with python server.py to register and log in.", "ローカル会員データベースに接続できません。登録・ログインするには python server.py でサイトを起動してください。", "স্থানীয় অ্যাকাউন্ট ডেটাবেস বন্ধ। নিবন্ধন ও লগ ইন করতে python server.py দিয়ে ওয়েবসাইট চালু করুন।", "स्थानीय खाता डाटाबेस अफलाइन छ। दर्ता र लग इन गर्न python server.py चलाउनुहोस्।", "දේශීය ගිණුම් දත්තගබඩාව නොමැත. ලියාපදිංචි වීමට සහ පිවිසීමට python server.py මඟින් අඩවිය අරඹන්න.", "Base de comptes locale hors ligne. Lancez le site avec python server.py pour vous inscrire et vous connecter."],
-      ["This page is not connected to the account server. Run python server.py, then open http://127.0.0.1:8000.", "このページはアカウントサーバーに接続されていません。python server.py を実行し、http://127.0.0.1:8000 を開いてください。", "এই পৃষ্ঠাটি অ্যাকাউন্ট সার্ভারের সঙ্গে সংযুক্ত নয়। python server.py চালান, তারপর http://127.0.0.1:8000 খুলুন।", "यो पृष्ठ खाता सर्भरमा जडान भएको छैन। python server.py चलाउनुहोस्, त्यसपछि http://127.0.0.1:8000 खोल्नुहोस्।", "මෙම පිටුව ගිණුම් සේවාදායකයට සම්බන්ධ වී නැත. python server.py ධාවනය කර http://127.0.0.1:8000 විවෘත කරන්න.", "Cette page n’est pas connectée au serveur de comptes. Lancez python server.py, puis ouvrez http://127.0.0.1:8000."],
-      ["Member accounts are saved in the local SQLite database. Passwords are stored as one-way hashes, never readable text.", "会員アカウントはローカルのSQLiteデータベースに保存されます。パスワードは読み取れない一方向ハッシュで保存されます。", "সদস্যদের অ্যাকাউন্ট স্থানীয় SQLite ডেটাবেসে সংরক্ষিত হয়। পাসওয়ার্ড একমুখী হ্যাশ হিসেবে রাখা হয়, পাঠযোগ্য টেক্সট হিসেবে নয়।", "सदस्य खाताहरू स्थानीय SQLite डाटाबेसमा सुरक्षित हुन्छन्। पासवर्ड पढ्न मिल्ने पाठमा नभई एकतर्फी ह्यासका रूपमा सुरक्षित हुन्छन्।", "සාමාජික ගිණුම් දේශීය SQLite දත්තගබඩාවේ සුරැකේ. මුරපද කියවිය හැකි පාඨයක් නොව එක්-මාර්ග හැෂ් ලෙස සුරැකේ.", "Les comptes sont enregistrés dans la base SQLite locale. Les mots de passe sont stockés sous forme de hachages irréversibles."],
+      ["Connected to the TableMates account database. Passwords are stored as one-way hashes, never readable text.", "TableMates会員データベースに接続しました。パスワードは読み取れない一方向ハッシュで保存されます。", "TableMates অ্যাকাউন্ট ডেটাবেসে সংযুক্ত। পাসওয়ার্ড একমুখী হ্যাশ হিসেবে রাখা হয়, পাঠযোগ্য টেক্সট হিসেবে নয়।", "TableMates खाता डाटाबेसमा जडान भयो। पासवर्ड पढ्न मिल्ने पाठमा नभई एकतर्फी ह्यासका रूपमा सुरक्षित हुन्छ।", "TableMates ගිණුම් දත්තගබඩාවට සම්බන්ධයි. මුරපද කියවිය හැකි පාඨයක් නොව එක්-මාර්ග හැෂ් ලෙස සුරැකේ.", "Connecté à la base de comptes TableMates. Les mots de passe sont stockés sous forme de hachages irréversibles."],
+      ["The TableMates account server is unavailable. Please try again later.", "TableMatesアカウントサーバーを利用できません。しばらくしてからもう一度お試しください。", "TableMates অ্যাকাউন্ট সার্ভারটি উপলভ্য নয়। পরে আবার চেষ্টা করুন।", "TableMates खाता सर्भर उपलब्ध छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।", "TableMates ගිණුම් සේවාදායකය ලබා ගත නොහැක. පසුව නැවත උත්සාහ කරන්න.", "Le serveur de comptes TableMates est indisponible. Veuillez réessayer plus tard."],
+      ["This page could not reach the TableMates account server. Please try again later.", "このページからTableMatesアカウントサーバーに接続できませんでした。しばらくしてからもう一度お試しください。", "এই পৃষ্ঠাটি TableMates অ্যাকাউন্ট সার্ভারে সংযোগ করতে পারেনি। পরে আবার চেষ্টা করুন।", "यो पृष्ठ TableMates खाता सर्भरमा जडान हुन सकेन। कृपया पछि फेरि प्रयास गर्नुहोस्।", "මෙම පිටුවට TableMates ගිණුම් සේවාදායකයට සම්බන්ධ විය නොහැකි විය. පසුව නැවත උත්සාහ කරන්න.", "Cette page n’a pas pu joindre le serveur de comptes TableMates. Veuillez réessayer plus tard."],
+      ["Member accounts are saved in the TableMates account database. Passwords are stored as one-way hashes, never readable text.", "会員アカウントはTableMatesデータベースに保存されます。パスワードは読み取れない一方向ハッシュで保存されます。", "সদস্যদের অ্যাকাউন্ট TableMates ডেটাবেসে সংরক্ষিত হয়। পাসওয়ার্ড একমুখী হ্যাশ হিসেবে রাখা হয়, পাঠযোগ্য টেক্সট হিসেবে নয়।", "सदस्य खाताहरू TableMates डाटाबेसमा सुरक्षित हुन्छन्। पासवर्ड पढ्न मिल्ने पाठमा नभई एकतर्फी ह्यासका रूपमा सुरक्षित हुन्छन्।", "සාමාජික ගිණුම් TableMates දත්තගබඩාවේ සුරැකේ. මුරපද කියවිය හැකි පාඨයක් නොව එක්-මාර්ග හැෂ් ලෙස සුරැකේ.", "Les comptes sont enregistrés dans la base TableMates. Les mots de passe sont stockés sous forme de hachages irréversibles."],
       ["Create your free account to save your favorite experiences.", "無料アカウントを作成して、お気に入りの体験を保存しましょう。", "পছন্দের অভিজ্ঞতা সংরক্ষণ করতে বিনামূল্যে অ্যাকাউন্ট তৈরি করুন।", "मनपर्ने अनुभव सुरक्षित गर्न निःशुल्क खाता खोल्नुहोस्।", "ඔබේ ප්‍රියතම අත්දැකීම් සුරැකීමට නොමිලේ ගිණුමක් සාදන්න.", "Créez un compte gratuit pour enregistrer vos expériences préférées."],
       ["Choose a password with at least 8 characters.", "パスワードは8文字以上にしてください。", "কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড বেছে নিন।", "कम्तीमा ८ अक्षरको पासवर्ड छान्नुहोस्।", "අවම වශයෙන් අක්ෂර 8ක මුරපදයක් තෝරන්න.", "Choisissez un mot de passe d’au moins 8 caractères."],
       ["Those passwords don't match. Please check and try again.", "パスワードが一致しません。確認してもう一度お試しください。", "পাসওয়ার্ড মিলছে না। পরীক্ষা করে আবার চেষ্টা করুন।", "पासवर्डहरू मिलेनन्। जाँच गरेर फेरि प्रयास गर्नुहोस्।", "මුරපද ගැළපෙන්නේ නැත. පරීක්ෂා කර නැවත උත්සාහ කරන්න.", "Les mots de passe ne correspondent pas. Vérifiez et réessayez."],
@@ -281,8 +281,8 @@ const translationRows = [
       ,["All experiences", "すべての体験", "সব অভিজ্ঞতা", "सबै अनुभवहरू", "සියලු අත්දැකීම්", "Toutes les expériences"]
       ,["Creating account…", "アカウントを作成中…", "অ্যাকাউন্ট তৈরি হচ্ছে…", "खाता बनाउँदै…", "ගිණුම සාදමින්…", "Création du compte…"]
       ,["Signing in…", "ログイン中…", "লগ ইন হচ্ছে…", "लग इन हुँदै…", "පිවිසෙමින්…", "Connexion…"]
-      ,["The local account server is offline. Run python server.py in the project folder, then try again.", "ローカルアカウントサーバーに接続できません。プロジェクトフォルダーで python server.py を実行して、もう一度お試しください。", "স্থানীয় অ্যাকাউন্ট সার্ভার বন্ধ। প্রকল্প ফোল্ডারে python server.py চালিয়ে আবার চেষ্টা করুন।", "स्थानीय खाता सर्भर अफलाइन छ। प्रोजेक्ट फोल्डरमा python server.py चलाएर फेरि प्रयास गर्नुहोस्।", "දේශීය ගිණුම් සේවාදායකය නොමැත. ව්‍යාපෘති ෆෝල්ඩරයේ python server.py ධාවනය කර නැවත උත්සාහ කරන්න.", "Le serveur de compte local est hors ligne. Lancez python server.py dans le dossier du projet, puis réessayez." ]
-      ,["The local account server is offline. Your session was not changed.", "ローカルアカウントサーバーに接続できません。ログアウト状態は変更されていません。", "স্থানীয় অ্যাকাউন্ট সার্ভার বন্ধ। আপনার সেশন পরিবর্তন হয়নি।", "स्थानीय खाता सर्भर अफलाइन छ। तपाईंको सत्र परिवर्तन भएन।", "දේශීය ගිණුම් සේවාදායකය නොමැත. ඔබේ සැසිය වෙනස් කර නැත.", "Le serveur de compte local est hors ligne. Votre session n’a pas été modifiée." ]
+      ,["The TableMates account server is unavailable. Please try again later.", "TableMatesアカウントサーバーを利用できません。しばらくしてからもう一度お試しください。", "TableMates অ্যাকাউন্ট সার্ভারটি উপলভ্য নয়। পরে আবার চেষ্টা করুন।", "TableMates खाता सर्भर उपलब्ध छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।", "TableMates ගිණුම් සේවාදායකය ලබා ගත නොහැක. පසුව නැවත උත්සාහ කරන්න.", "Le serveur de comptes TableMates est indisponible. Veuillez réessayer plus tard." ]
+      ,["The TableMates account server is unavailable. Your session was not changed.", "TableMatesアカウントサーバーに接続できません。ログアウト状態は変更されていません。", "TableMates অ্যাকাউন্ট সার্ভারটি উপলভ্য নয়। আপনার সেশন পরিবর্তন হয়নি।", "TableMates खाता सर्भर उपलब्ध छैन। तपाईंको सत्र परिवर्तन भएन।", "TableMates ගිණුම් සේවාදායකය ලබා ගත නොහැක. ඔබේ සැසිය වෙනස් කර නැත.", "Le serveur de comptes TableMates est indisponible. Votre session n’a pas été modifiée." ]
       ,["You have been logged out.", "ログアウトしました。", "আপনি লগ আউট হয়েছেন।", "तपाईं लग आउट हुनुभयो।", "ඔබ පිටවී ඇත.", "Vous êtes déconnecté." ]
       ,["Log out", "ログアウト", "লগ আউট", "लग आउट", "පිටවන්න", "Déconnexion" ]
       ,["Welcome, {name}! Your table is waiting.", "{name}さん、ようこそ！あなたの席をご用意しています。", "{name}, স্বাগতম! আপনার জন্য টেবিলে আসন রাখা আছে।", "{name}, स्वागत छ! तपाईंको सिट तयार छ।", "{name}, සාදරයෙන් පිළිගනිමු! ඔබේ ආසනය සූදානම්.", "Bienvenue, {name} ! Votre place vous attend." ]
@@ -290,7 +290,6 @@ const translationRows = [
       ,["/ person", "/ 1人", "/ জন", "/ व्यक्ति", "/ අයෙකුට", "/ personne"]
       ,["Welcome to TableMates, {name}! Your member ID is {id}.", "TableMatesへようこそ、{name}さん！会員IDは{id}です。", "TableMates-এ স্বাগতম, {name}! আপনার সদস্য আইডি {id}।", "TableMates मा स्वागत छ, {name}! तपाईंको सदस्य ID {id} हो।", "TableMates වෙත සාදරයෙන් පිළිගනිමු, {name}! ඔබේ සාමාජික ID {id}යි.", "Bienvenue chez TableMates, {name} ! Votre identifiant est {id}."]
       ,["Welcome back to TableMates, {name}!", "おかえりなさい、{name}さん！", "TableMates-এ আবার স্বাগতম, {name}!", "TableMates मा फेरि स्वागत छ, {name}!", "නැවතත් සාදරයෙන් පිළිගනිමු, {name}!", "Heureux de vous retrouver, {name} !"]
-      ,["The local account server is offline. Run python server.py in the project folder, then try again.", "ローカルアカウントサーバーに接続できません。プロジェクトフォルダーで python server.py を実行し、もう一度お試しください。", "স্থানীয় অ্যাকাউন্ট সার্ভার বন্ধ। প্রকল্প ফোল্ডারে python server.py চালিয়ে আবার চেষ্টা করুন।", "स्थानीय खाता सर्भर अफलाइन छ। प्रोजेक्ट फोल्डरमा python server.py चलाएर फेरि प्रयास गर्नुहोस्।", "දේශීය ගිණුම් සේවාදායකය නොමැත. ව්‍යාපෘති ෆෝල්ඩරයේ python server.py ධාවනය කර නැවත උත්සාහ කරන්න.", "Le serveur de compte local est hors ligne. Lancez python server.py dans le dossier du projet, puis réessayez."]
       ,["An account with this email already exists. Choose Log in instead.", "このメールアドレスは既に登録されています。ログインしてください。", "এই ইমেইলে অ্যাকাউন্ট আছে। লগ ইন করুন।", "यो इमेलमा खाता पहिल्यै छ। लग इन गर्नुहोस्।", "මෙම විද්‍යුත් තැපෑලෙන් ගිණුමක් දැනටමත් ඇත. පිවිසෙන්න.", "Un compte existe déjà avec cette adresse. Connectez-vous."]
       ,["Email or password is incorrect.", "メールアドレスまたはパスワードが正しくありません。", "ইমেইল বা পাসওয়ার্ড ভুল।", "इमेल वा पासवर्ड गलत छ।", "විද්‍යුත් තැපෑල හෝ මුරපදය වැරදියි.", "Adresse e-mail ou mot de passe incorrect."]
       ,["Choose a valid event.", "有効なイベントを選択してください。", "সঠিক অনুষ্ঠান নির্বাচন করুন।", "मान्य कार्यक्रम छान्नुहोस्।", "වලංගු උත්සවයක් තෝරන්න.", "Choisissez un événement valide."]
@@ -839,9 +838,11 @@ const translationRows = [
       window.setTimeout(() => node.classList.remove("show"), 3000);
     };
     let signedInUser = null;
+    const apiBaseUrl = (window.TABLEMATES_API_URL || "").replace(/\/+$/, "");
+    const apiUrl = (path) => `${apiBaseUrl}${path}`;
     const accountApiRequest = async (path, options = {}) => {
-      const response = await fetch(path, {
-        credentials: "same-origin",
+      const response = await fetch(apiUrl(path), {
+        credentials: "include",
         ...options,
         headers: { "Content-Type": "application/json", ...options.headers }
       });
@@ -849,7 +850,7 @@ const translationRows = [
       try {
         payload = await response.json();
       } catch {
-        throw new Error(translate("This page is not connected to the account server. Run python server.py, then open http://127.0.0.1:8000."));
+        throw new Error(translate("This page could not reach the TableMates account server. Please try again later."));
       }
       if (!response.ok) {
         const error = new Error(payload.error || "The account request could not be completed.");
@@ -862,8 +863,8 @@ const translationRows = [
       accountServerConnected = connected;
       const status = document.getElementById("authAvailability");
       status.textContent = connected
-        ? translate("Connected to the local SQLite member database. Passwords are stored as one-way hashes, never readable text.")
-        : translate("Local account database is offline. Start the website with python server.py to register and log in.");
+        ? translate("Connected to the TableMates account database. Passwords are stored as one-way hashes, never readable text.")
+        : translate("The TableMates account server is unavailable. Please try again later.");
       status.classList.toggle("error", !connected);
     };
     const renderAuthButton = () => {
@@ -1267,7 +1268,7 @@ const translationRows = [
     });
     const refreshBookingAvailability = async () => {
       try {
-        const response = await fetch("/api/checkout/status", { credentials: "same-origin" });
+        const response = await fetch(apiUrl("/api/checkout/status"), { credentials: "include" });
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || "Secure checkout status is unavailable.");
         checkoutEnabled = payload.enabled;
@@ -1385,7 +1386,7 @@ const translationRows = [
           toast(translate("You have been logged out."));
         } catch (error) {
           console.error("Account logout failed:", error);
-          toast(error.message.includes("fetch") ? translate("The local account server is offline. Your session was not changed.") : translate(error.message));
+          toast(error.message.includes("fetch") ? translate("The TableMates account server is unavailable. Your session was not changed.") : translate(error.message));
         }
         return;
       }
@@ -1441,7 +1442,7 @@ const translationRows = [
       } catch (error) {
         console.error("Account sign-in failed:", error);
         setAuthMessage(error.message.includes("fetch")
-          ? translate("The local account server is offline. Run python server.py in the project folder, then try again.")
+          ? translate("The TableMates account server is unavailable. Please try again later.")
           : translate(error.message), true);
       } finally {
         submitButton.disabled = false;
@@ -1578,9 +1579,9 @@ const translationRows = [
       message.style.display = "block";
       submitButton.disabled = true;
       try {
-        const response = await fetch("/api/community", {
+        const response = await fetch(apiUrl("/api/community"), {
           method: "POST",
-          credentials: "same-origin",
+          credentials: "include",
           body: new FormData(form)
         });
         const payload = await response.json();
@@ -1694,9 +1695,9 @@ const translationRows = [
       message.textContent = translate("Sharing your story…");
       message.style.display = "block";
       try {
-        await fetch("/api/community", {
+        await fetch(apiUrl("/api/community"), {
           method: "POST",
-          credentials: "same-origin",
+          credentials: "include",
           body: formData
         }).then(async (response) => {
           const payload = await response.json();
@@ -1892,6 +1893,7 @@ const translationRows = [
       revealTargets.forEach((element) => element.classList.add("is-visible"));
     }
     applyEventFilters();
+    refreshSignedInUser();
     loadCommentCounts();
     loadCommunityPosts();
     refreshBookingAvailability();
