@@ -21,12 +21,12 @@ services:
         fromService:
           type: web
           name: tablemates-ja16
-          property: host
+          envVarKey: RENDER_EXTERNAL_URL
       - key: TABLEMATES_BASE_URL
         fromService:
           type: web
           name: tablemates-ja16
-          property: host
+          envVarKey: RENDER_EXTERNAL_URL
     disk:
       name: tablemates-data
       mountPath: /var/data
@@ -41,7 +41,7 @@ services:
         fromService:
           type: web
           name: tablemates-japan
-          property: host
+          envVarKey: RENDER_EXTERNAL_URL
 databases:
   - name: tablemates-db
     databaseName: tablemates
