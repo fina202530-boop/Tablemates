@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Your TableMates learning-demo profile.">
+  <title>Your account — TableMates demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth-demo.css">
+</head>
+<body data-auth-page="account">
+  <div class="announcement"><span>One table, many homes.</span> Discover the world through food in Japan.</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html#home" aria-label="TableMates home"><span class="brand-mark"><span>T</span></span>TableMates</a>
+      <div class="nav-links">
+        <a href="index.html#experiences">Experiences</a>
+        <a href="index.html#community">Community</a>
+        <a href="index.html#about">Our story</a>
+      </div>
+      <div class="nav-actions">
+        <a class="auth-nav-link" href="account.html" aria-current="page">My account</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
+    </nav>
+  </header>
+  <main class="auth-main">
+    <section class="auth-card account-card" aria-labelledby="accountTitle">
+      <p class="eyebrow">Your place at the table</p>
+      <h1 id="accountTitle">Welcome, <span id="accountName">friend</span></h1>
+      <p class="auth-intro">This is your TableMates demo dashboard.</p>
+      <div class="demo-warning" role="note">
+        <strong>Learning demo only</strong>
+        <span>Your demo profile is stored in this browser. Do not use real or sensitive information.</span>
+      </div>
+      <dl class="profile-details">
+        <div><dt>Full name</dt><dd id="profileName"></dd></div>
+        <div><dt>Email</dt><dd id="profileEmail"></dd></div>
+      </dl>
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      <button class="button auth-submit" id="accountLogoutButton" type="button">Logout</button>
+      <a class="auth-home-link" href="index.html">← Back to TableMates</a>
+    </section>
+  </main>
+  <script src="auth-demo.js"></script>
+</body>
+</html>

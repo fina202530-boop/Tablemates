@@ -41,7 +41,16 @@ def main(require_api_url=False):
     if require_api_url and not base_url:
         raise ValueError("TABLEMATES_API_URL is required for the Render Static Site build.")
     OUTPUT_DIR.mkdir(exist_ok=True)
-    for filename in ("index.html", "styles.css", "app.js"):
+    for filename in (
+        "index.html",
+        "styles.css",
+        "app.js",
+        "signup.html",
+        "login.html",
+        "account.html",
+        "auth-demo.css",
+        "auth-demo.js",
+    ):
         shutil.copy2(ROOT / filename, OUTPUT_DIR / filename)
     shutil.copytree(ROOT / "video", OUTPUT_DIR / "video", dirs_exist_ok=True)
     (OUTPUT_DIR / "config.js").write_text(

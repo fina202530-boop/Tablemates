@@ -840,10 +840,15 @@ class TableMatesHandler(BaseHTTPRequestHandler):
         static_files = {
             "/": (Path("index.html"), "text/html; charset=utf-8"),
             "/index.html": (Path("index.html"), "text/html; charset=utf-8"),
+            "/signup.html": (Path("signup.html"), "text/html; charset=utf-8"),
+            "/login.html": (Path("login.html"), "text/html; charset=utf-8"),
+            "/account.html": (Path("account.html"), "text/html; charset=utf-8"),
             "/image.jpg": (Path("image.jpg"), "image/jpeg"),
             "/styles.css": (Path("styles.css"), "text/css; charset=utf-8"),
+            "/auth-demo.css": (Path("auth-demo.css"), "text/css; charset=utf-8"),
             "/config.js": (Path("config.js"), "text/javascript; charset=utf-8"),
             "/app.js": (Path("app.js"), "text/javascript; charset=utf-8"),
+            "/auth-demo.js": (Path("auth-demo.js"), "text/javascript; charset=utf-8"),
             "/video/tablemates.mp4": (Path("video") / "tablemates.mp4", "video/mp4"),
         }
         if path not in static_files:

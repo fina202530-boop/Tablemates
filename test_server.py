@@ -222,6 +222,15 @@ class AccountServerTests(unittest.TestCase):
                 with patch.object(build_frontend, "OUTPUT_DIR", Path(output_directory)):
                     build_frontend.main()
             config = (Path(output_directory) / "config.js").read_text(encoding="utf-8")
+            for filename in (
+                "signup.html",
+                "login.html",
+                "account.html",
+                "auth-demo.css",
+                "auth-demo.js",
+            ):
+                with self.subTest(filename=filename):
+                    self.assertTrue((Path(output_directory) / filename).is_file())
         self.assertEqual(
             config.strip(),
             'window.TABLEMATES_API_URL = "https://tablemates-japan.onrender.com";',
@@ -627,6 +636,11 @@ class AccountServerTests(unittest.TestCase):
     def test_website_assets_are_served(self):
         for path, content_type in (
             ("/styles.css", "text/css; charset=utf-8"),
+            ("/auth-demo.css", "text/css; charset=utf-8"),
+            ("/auth-demo.js", "text/javascript; charset=utf-8"),
+            ("/signup.html", "text/html; charset=utf-8"),
+            ("/login.html", "text/html; charset=utf-8"),
+            ("/account.html", "text/html; charset=utf-8"),
             ("/video/tablemates.mp4", "video/mp4"),
             ("/app.js", "text/javascript; charset=utf-8"),
         ):

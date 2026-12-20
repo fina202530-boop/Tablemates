@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <meta name="description" content="Sign in to your TableMates learning-demo account.">
+  <title>Login — TableMates demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="auth-demo.css">
+</head>
+<body data-auth-page="login">
+  <div class="announcement"><span>One table, many homes.</span> Discover the world through food in Japan.</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html#home" aria-label="TableMates home"><span class="brand-mark"><span>T</span></span>TableMates</a>
+      <div class="nav-links">
+        <a href="index.html#experiences">Experiences</a>
+        <a href="index.html#community">Community</a>
+        <a href="index.html#about">Our story</a>
+      </div>
+      <div class="nav-actions">
+        <a class="auth-nav-link" href="login.html" aria-current="page">Login · Demo</a>
+        <a class="login-button" href="signup.html">Sign Up</a>
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" type="button">☰</button>
+    </nav>
+  </header>
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="loginTitle">
+      <p class="eyebrow">Good to see you again</p>
+      <h1 id="loginTitle">Login to your demo account</h1>
+      <p class="auth-intro">Sign in with the throwaway account you created in this browser.</p>
+      <div class="demo-warning" role="note">
+        <strong>Learning demo only</strong>
+        <span>Use made-up details only. Browser storage is not secure authentication; never enter real account information.</span>
+      </div>
+      <form id="loginForm" novalidate>
+        <label class="auth-field" for="loginEmail">
+          <span>Email</span>
+          <input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label class="auth-field" for="loginPassword">
+          <span>Password</span>
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+        <button class="button auth-submit" type="submit">Login</button>
+      </form>
+      <p class="auth-switch">New here? <a href="signup.html">Sign up for a demo account</a>.</p>
+      <a class="auth-home-link" href="index.html">← Back to TableMates</a>
+    </section>
+  </main>
+  <script src="auth-demo.js"></script>
+</body>
+</html>

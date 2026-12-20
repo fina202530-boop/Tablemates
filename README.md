@@ -12,6 +12,14 @@ Then open <http://127.0.0.1:8000>. Do not open `index.html` directly or use a st
 
 Without `DATABASE_URL`, the first run creates `data/tablemates.sqlite3`. With `DATABASE_URL`, the app uses PostgreSQL instead. Both databases store salted PBKDF2 password hashes; raw passwords are never stored. Keep local `data` backups if you want to preserve local SQLite accounts.
 
+## Browser-only authentication demo
+
+The **Sign Up · Demo** and **Login · Demo** navigation links open a separate learning flow at `signup.html`, `login.html`, and `account.html`. It does not call or change the existing account API or database. Demo account records and the signed-in demo session are kept in this browser's local storage; the demo password is PBKDF2-hashed in the browser rather than stored as readable text.
+
+This is **not secure production authentication**: browser storage and client-side checks can be read or changed by the user and do not provide server-side identity verification. Use only made-up names, email addresses, and throwaway passwords—never real passwords or sensitive personal information. To clear demo accounts, remove the `tablemates.demoAccounts.v1` and `tablemates.demoSession.v1` entries from this site's browser local storage.
+
+To try it locally, start `python server.py`, open <http://127.0.0.1:8000>, choose **Sign Up · Demo**, create an account with test-only details, then log in and confirm your name and email appear on the dashboard. Use **Logout** to end the demo session. The app's existing **Log in** button continues to use the original server-backed account flow.
+
 ## Deploy on Render
 
 `render.yaml` configures a Python API Web Service, a Static Site matching the current `tablemates-ja16.onrender.com` hostname, a PostgreSQL database, HTTPS session cookies, and a persistent disk for community uploads. PostgreSQL stores accounts, sessions, comments, and bookings; the disk stores uploaded photos and videos. The Web Service and persistent disk are retained from the existing configuration, and the PostgreSQL plan is paid. Review all current Render plan and storage prices before creating or syncing the Blueprint. No Render resource is created by running this project locally.
