@@ -30,6 +30,7 @@ services:
     runtime: static
     repo: https://github.com/fina202530-boop/Tablemates
     branch: main
+    autoDeployTrigger: 'off'
     buildCommand: python build_frontend.py --require-api-url
     staticPublishPath: "."
     envVars:
