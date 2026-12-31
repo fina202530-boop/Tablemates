@@ -2,7 +2,7 @@ services:
   - type: web
     name: tablemates-japan
     runtime: python
-    plan: 0.5c-512mb
+    plan: free
     buildCommand: pip install -r requirements.txt && python -m py_compile server.py
     startCommand: python server.py --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
@@ -13,29 +13,25 @@ services:
         fromDatabase:
           name: tablemates-db
           property: connectionString
-      - key: TABLEMATES_DATA_DIR
-        value: /var/data
       - key: TABLEMATES_SECURE_COOKIES
         value: "1"
       - key: TABLEMATES_ALLOWED_ORIGIN
         fromService:
           type: web
-          name: tablemates-ja16
+          name: "Tablemates"
           envVarKey: RENDER_EXTERNAL_URL
       - key: TABLEMATES_BASE_URL
         fromService:
           type: web
-          name: tablemates-ja16
+          name: "Tablemates"
           envVarKey: RENDER_EXTERNAL_URL
-    disk:
-      name: tablemates-data
-      mountPath: /var/data
-      sizeGB: 1
   - type: web
-    name: tablemates-ja16
+    name: "Tablemates"
     runtime: static
+    repo: https://github.com/fina202530-boop/Tablemates
+    branch: main
     buildCommand: python build_frontend.py --require-api-url
-    staticPublishPath: ./public
+    staticPublishPath: "."
     envVars:
       - key: TABLEMATES_API_URL
         fromService:
@@ -46,4 +42,4 @@ databases:
   - name: tablemates-db
     databaseName: tablemates
     user: tablemates
-    plan: 0.1c-256mb
+    plan: free
